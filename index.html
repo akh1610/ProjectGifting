@@ -394,4 +394,55 @@
 
         const badge = document.createElement("span");
         badge.className = "bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0";
-        
+                badge.textContent = `₹${budget}`;
+        top.append(title, badge);
+
+        const hint = document.createElement("p");
+        hint.className = "mt-3 text-xs font-bold text-slate-500";
+        hint.textContent = "Tap to peek 👀";
+
+        const reveal = document.createElement("div");
+        reveal.className = "hidden mt-3 space-y-1 text-xs sm:text-sm font-medium break-words";
+        [
+          `🎯 You gift: ${item.receiver} (${item.city})`,
+          `📝 Wishlist: ${item.wishlist}`,
+          `💡 Idea: ${item.giftIdea}`
+        ].forEach((t) => {
+          const p = document.createElement("p");
+          p.textContent = t;
+          reveal.appendChild(p);
+        });
+
+        card.addEventListener("click", () => {
+          reveal.classList.toggle("hidden");
+          hint.classList.toggle("hidden");
+        });
+
+        card.append(top, hint, reveal);
+        grid.appendChild(card);
+      });
+    }
+
+    function handleDropout() {
+      const name = document.getElementById("dropout-select").value;
+      if (!name) return;
+      document.querySelectorAll(".participant-row").forEach((r) => {
+        if (r.querySelector(".p-name").value.trim() === name) r.remove();
+      });
+      const { participants, blockedPairs } = getFormData();
+      if (participants.length < 3) {
+        document.getElementById("results-section").classList.add("hidden");
+        showStatus("Fewer than 3 players left. Add someone to redraw.", "error");
+        return;
+      }
+      const local = localDraw(participants, blockedPairs);
+      if (!local) {
+        showStatus("No valid match with these exclusions.", "error");
+        return;
+      }
+      currentResults = local;
+      renderResults(`${name} dropped out. Fresh loop drawn.`);
+    }
+  </script>
+</body>
+</html>
