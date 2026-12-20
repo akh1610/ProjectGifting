@@ -90,7 +90,7 @@
         <button type="button" onclick="loadSample(); closeDrawer(); goTo('#setup-card');" class="w-full flex items-center justify-between bg-[#ffe66d] hover:bg-[#fde047] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Load Sample Friends</span><span>›</span></button>
       </nav>
     </div>
-    <p class="text-xs text-slate-500 font-medium pt-6">Winter Hacks Edition</p>
+    <p class="text-xs text-slate-500 font-medium pt-6">Winter Hacks Edition · The Argonauts</p>
   </aside>
 
   <div id="top" class="max-w-3xl mx-auto w-full">
@@ -101,15 +101,20 @@
     </header>
 
     <main id="setup-card" class="jelly-card p-4 sm:p-5 md:p-7 mb-5 sm:mb-6">
-      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 mb-6">
-        <div class="w-full sm:w-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <div class="sm:col-span-2">
+          <label for="api-endpoint" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">API Gateway / Lambda URL</label>
+          <input id="api-endpoint" type="url" value="https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/" class="jelly-input px-3.5 py-2 w-full text-xs sm:text-sm font-semibold" />
+        </div>
+        <div>
           <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
-          <input id="budget" type="number" value="500" class="jelly-input px-3.5 py-2 w-full sm:w-32 text-sm font-bold" />
+          <input id="budget" type="number" min="1" value="500" class="jelly-input px-3.5 py-2 w-full text-sm font-bold" />
         </div>
-        <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
-          <button type="button" onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto">Load Sample Friends</button>
-          <button type="button" onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto">🎁 Run Secret Santa Draw</button>
-        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 mb-6">
+        <button type="button" onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto">Load Sample Friends</button>
+        <button type="button" onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto">🎁 Run Secret Santa Draw</button>
       </div>
 
       <div id="participants-section" class="mb-5">
@@ -145,26 +150,43 @@
 
     <section id="how-it-works" class="jelly-card p-4 sm:p-5 md:p-6">
       <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">How It Works</h2>
-      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop. Each person opens only their own card, and if someone cancels, the loop splices around them without reshuffling the whole group.</p>
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop. Paste an API Gateway HTTP API URL above if you want live AWS responses; if the endpoint returns 403/CORS, the app automatically falls back to a local solver so your demo still runs.</p>
     </section>
   </div>
 
   <script>
-    const LAMBDA_URL = "https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/";
+    const DEFAULT_API_URL = "https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/";
+    const IDEAS = {
+      cozy: "Fleece throw blanket",
+      tech: "Braided fast cable",
+      foodie: "Artisanal cocoa mix",
+      creative: "Dot-grid journal"
+    };
+
     let currentResults = [];
     let participantMeta = {};
+
+    function getApiUrl() {
+      const input = document.getElementById("api-endpoint");
+      const val = input ? input.value.trim() : "";
+      return val || DEFAULT_API_URL;
+    }
 
     function openDrawer() {
       document.getElementById("drawer-backdrop").classList.remove("hidden");
       document.getElementById("nav-drawer").classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
     }
+
     function closeDrawer() {
       document.getElementById("drawer-backdrop").classList.add("hidden");
       document.getElementById("nav-drawer").classList.add("hidden");
       document.body.classList.remove("overflow-hidden");
     }
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
 
     function goTo(selector) {
       closeDrawer();
@@ -179,20 +201,41 @@
     }
 
     function addParticipantRow(name = "", city = "", vibe = "cozy", wishlist = "") {
-      const div = document.createElement("div");
-      div.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 participant-row";
-      div.innerHTML = `
-        <input placeholder="Name" value="${name}" class="p-name jelly-input px-3 py-2 text-sm font-semibold w-full" />
-        <input placeholder="City" value="${city}" class="p-city jelly-input px-3 py-2 text-sm font-medium w-full" />
-        <select class="p-vibe jelly-input px-3 py-2 text-sm font-semibold w-full">
-          <option value="cozy" ${vibe==="cozy"?"selected":""}>Cozy vibe</option>
-          <option value="tech" ${vibe==="tech"?"selected":""}>Tech vibe</option>
-          <option value="foodie" ${vibe==="foodie"?"selected":""}>Foodie vibe</option>
-          <option value="creative" ${vibe==="creative"?"selected":""}>Creative vibe</option>
-        </select>
-        <input placeholder="Wishlist hint" value="${wishlist}" class="p-wish jelly-input px-3 py-2 text-sm font-medium w-full" />
-      `;
-      document.getElementById("participants-list").appendChild(div);
+      const row = document.createElement("div");
+      row.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 participant-row";
+
+      const nameInput = document.createElement("input");
+      nameInput.placeholder = "Name";
+      nameInput.value = name;
+      nameInput.className = "p-name jelly-input px-3 py-2 text-sm font-semibold w-full";
+
+      const cityInput = document.createElement("input");
+      cityInput.placeholder = "City";
+      cityInput.value = city;
+      cityInput.className = "p-city jelly-input px-3 py-2 text-sm font-medium w-full";
+
+      const vibeSelect = document.createElement("select");
+      vibeSelect.className = "p-vibe jelly-input px-3 py-2 text-sm font-semibold w-full";
+      [
+        ["cozy", "Cozy vibe"],
+        ["tech", "Tech vibe"],
+        ["foodie", "Foodie vibe"],
+        ["creative", "Creative vibe"]
+      ].forEach(([val, label]) => {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = label;
+        if (val === vibe) opt.selected = true;
+        vibeSelect.appendChild(opt);
+      });
+
+      const wishInput = document.createElement("input");
+      wishInput.placeholder = "Wishlist hint";
+      wishInput.value = wishlist;
+      wishInput.className = "p-wish jelly-input px-3 py-2 text-sm font-medium w-full";
+
+      row.append(nameInput, cityInput, vibeSelect, wishInput);
+      document.getElementById("participants-list").appendChild(row);
     }
 
     function loadSample() {
@@ -210,23 +253,22 @@
       const rows = document.querySelectorAll(".participant-row");
       const participants = [];
       participantMeta = {};
-      rows.forEach(r => {
+      rows.forEach((r) => {
         const name = r.querySelector(".p-name").value.trim();
-        if (name) {
-          const item = {
-            name,
-            city: r.querySelector(".p-city").value.trim() || "Online",
-            vibe: r.querySelector(".p-vibe").value,
-            wishlist: r.querySelector(".p-wish").value.trim() || "Surprise me!"
-          };
-          participants.push(item);
-          participantMeta[name] = item;
-        }
+        if (!name) return;
+        const item = {
+          name,
+          city: r.querySelector(".p-city").value.trim() || "Online",
+          vibe: r.querySelector(".p-vibe").value,
+          wishlist: r.querySelector(".p-wish").value.trim() || "Surprise me!"
+        };
+        participants.push(item);
+        participantMeta[name] = item;
       });
       const blockedPairs = document.getElementById("blocked-pairs").value
         .split("\n")
-        .map(line => line.split(",").map(s => s.trim()))
-        .filter(pair => pair.length === 2 && pair[0] && pair[1]);
+        .map((line) => line.split(",").map((s) => s.trim()))
+        .filter((pair) => pair.length === 2 && pair[0] && pair[1]);
       return { participants, blockedPairs };
     }
 
@@ -240,27 +282,38 @@
     }
 
     function localDraw(participants, blockedPairs) {
-      const names = participants.map(p => p.name);
-      const blocked = new Set(blockedPairs.flatMap(([a, b]) => [`${a.toLowerCase()}|${b.toLowerCase()}`, `${b.toLowerCase()}|${a.toLowerCase()}`]));
-      const ideas = { cozy: "Fleece throw blanket", tech: "Braided fast cable", foodie: "Artisanal cocoa mix", creative: "Dot-grid journal" };
-      for (let i = 0; i < 500; i++) {
-        const rec = [...names].sort(() => Math.random() - 0.5);
-        if (names.every((g, idx) => g !== rec[idx] && !blocked.has(`${g.toLowerCase()}|${rec[idx].toLowerCase()}`))) {
-          return names.map((g, idx) => ({
-            giver: g,
-            receiver: rec[idx],
-            city: participantMeta[rec[idx]].city,
-            wishlist: participantMeta[rec[idx]].wishlist,
-            giftIdea: ideas[participantMeta[rec[idx]].vibe] || "Winter mug"
-          }));
+      const names = participants.map((p) => p.name);
+      const blocked = new Set(
+        blockedPairs.flatMap(([a, b]) => [
+          `${a.toLowerCase()}|${b.toLowerCase()}`,
+          `${b.toLowerCase()}|${a.toLowerCase()}`
+        ])
+      );
+      for (let attempt = 0; attempt < 500; attempt++) {
+        const rec = names.slice().sort(() => Math.random() - 0.5);
+        const valid = names.every(
+          (g, idx) => g !== rec[idx] && !blocked.has(`${g.toLowerCase()}|${rec[idx].toLowerCase()}`)
+        );
+        if (valid) {
+          return names.map((g, idx) => {
+            const r = rec[idx];
+            const meta = participantMeta[r] || {};
+            return {
+              giver: g,
+              receiver: r,
+              city: meta.city || "Online",
+              wishlist: meta.wishlist || "Surprise me!",
+              giftIdea: IDEAS[meta.vibe] || "Winter mug"
+            };
+          });
         }
       }
       return null;
     }
 
-    async function callLambda(payload) {
-      if (!LAMBDA_URL) throw new Error("No LAMBDA_URL configured");
-      const res = await fetch(LAMBDA_URL, {
+    async function callApi(payload) {
+      const url = getApiUrl();
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -270,10 +323,11 @@
     }
 
     function normalizeAssignments(data) {
-      const list = Array.isArray(data) ? data : (data.assignments || data.matches || data.results || []);
+      const list = Array.isArray(data)
+        ? data
+        : (data?.assignments || data?.matches || data?.results || []);
       if (!Array.isArray(list) || !list.length) return null;
-      const ideas = { cozy: "Fleece throw blanket", tech: "Braided fast cable", foodie: "Artisanal cocoa mix", creative: "Dot-grid journal" };
-      return list.map(item => {
+      return list.map((item) => {
         const receiver = item.receiver || item.to || item.recipient;
         const meta = participantMeta[receiver] || {};
         return {
@@ -281,29 +335,35 @@
           receiver,
           city: item.city || meta.city || "Online",
           wishlist: item.wishlist || meta.wishlist || "Surprise me!",
-          giftIdea: item.giftIdea || item.gift_idea || ideas[meta.vibe] || "Winter mug"
+          giftIdea: item.giftIdea || item.gift_idea || IDEAS[meta.vibe] || "Winter mug"
         };
       });
     }
 
     async function runDraw() {
       const { participants, blockedPairs } = getFormData();
-      if (participants.length < 3) return showStatus("Add at least 3 friends to start the draw!", "error");
+      if (participants.length < 3) {
+        showStatus("Add at least 3 friends to start the draw!", "error");
+        return;
+      }
       const budget = Number(document.getElementById("budget").value) || 500;
       showStatus("Drawing matches...", "info");
       try {
-        const data = await callLambda({ action: "draw", budget, blockedPairs, participants });
+        const data = await callApi({ action: "draw", budget, blockedPairs, participants });
         const normalized = normalizeAssignments(data);
         if (normalized) {
           currentResults = normalized;
-          renderResults("Draw complete! All exclusions were respected.");
+          renderResults("Draw complete via API! All exclusions were respected.");
           return;
         }
-      } catch (err) {}
+      } catch (_) {}
       const local = localDraw(participants, blockedPairs);
-      if (!local) return showStatus("Too many exclusions — no valid match possible.", "error");
+      if (!local) {
+        showStatus("Too many exclusions — no valid match possible.", "error");
+        return;
+      }
       currentResults = local;
-      renderResults("Draw complete (local fallback)! All exclusions were respected.");
+      renderResults("Draw complete (local fallback while API returns 403/CORS).");
     }
 
     function renderResults(note) {
@@ -314,35 +374,24 @@
       section.classList.remove("hidden");
       grid.innerHTML = "";
       select.innerHTML = "";
-      const budget = document.getElementById("budget").value;
-      currentResults.forEach(item => {
+      const budget = document.getElementById("budget").value || "500";
+
+      currentResults.forEach((item) => {
         const opt = document.createElement("option");
         opt.value = item.giver;
         opt.textContent = `${item.giver} cancels`;
         select.appendChild(opt);
+
         const card = document.createElement("div");
         card.className = "envelope-card p-4 cursor-pointer min-w-0";
-        card.onclick = () => {
-          card.querySelector(".secret-body").classList.toggle("hidden");
-          card.querySelector(".tap-hint").classList.toggle("hidden");
-        };
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-display text-base sm:text-lg font-bold text-slate-900 truncate">${item.giver}'s Envelope</span>
-            <span class="bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0">₹${budget}</span>
-          </div>
-          <div class="tap-hint mt-2 inline-block bg-white border-2 border-dashed border-slate-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600">Tap to peek privately 👀</div>
-          <div class="secret-body hidden mt-3 pt-3 border-t-2 border-dashed border-slate-300 text-xs space-y-1.5 break-words">
-            <div><span class="font-bold text-slate-500">You are buying for:</span> <span class="text-sm font-extrabold text-[#ff4d6d]">${item.receiver}</span> (${item.city})</div>
-            <div><span class="font-bold text-slate-500">Wishlist:</span> ${item.wishlist}</div>
-            <div class="bg-[#ffe66d] border-2 border-slate-900 rounded-xl px-2.5 py-1.5 font-bold">Gift idea: ${item.giftIdea}</div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
 
-    function handleDropout() {
-      const droppedName = document.getElementById("dropout-select").value;
-      if (!droppedName || currentResults.length <= 3) return showStatus("Need at least 4 participants to drop one.", "error");
-      const idx = currentResults.findIndex(r => r.
+        const top = document.createElement("div");
+        top.className = "flex items-center justify-between gap-2";
+
+        const title = document.createElement("span");
+        title.className = "font-display text-base sm:text-lg font-bold text-slate-900 truncate";
+        title.textContent = `${item.giver}'s Envelope`;
+
+        const badge = document.createElement("span");
+        badge.className = "bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0";
+        
