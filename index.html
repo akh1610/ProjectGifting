@@ -16,6 +16,10 @@
       --mint: #2ec4b6;
       --butter: #ffe66d;
     }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--sky);
@@ -28,12 +32,15 @@
       background: #ffffff;
       border: 2.5px solid var(--ink);
       border-radius: 24px;
-      box-shadow: 6px 6px 0px #1e293b;
+      box-shadow: 5px 5px 0px #1e293b;
+    }
+    @media (min-width: 768px) {
+      .jelly-card { box-shadow: 6px 6px 0px #1e293b; }
     }
     .jelly-btn {
       border: 2.5px solid var(--ink);
       border-radius: 16px;
-      box-shadow: 4px 4px 0px var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .jelly-btn:hover {
@@ -41,7 +48,7 @@
       box-shadow: 5px 5px 0px var(--ink);
     }
     .jelly-btn:active {
-      transform: translate(3px, 3px);
+      transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px var(--ink);
     }
     .jelly-input {
@@ -49,6 +56,7 @@
       border: 2px solid var(--ink);
       border-radius: 14px;
       outline: none;
+      min-width: 0;
     }
     .jelly-input:focus {
       background: #ffffff;
@@ -65,69 +73,168 @@
       transform: translateY(-2px);
       box-shadow: 6px 6px 0px #1e293b;
     }
+    .tab-active {
+      background: #ffe66d;
+      color: #0f172a;
+      box-shadow: 3px 3px 0px #0f172a;
+    }
+    .tab-idle {
+      background: #ffffff;
+      color: #334155;
+      box-shadow: 2px 2px 0px #0f172a;
+    }
   </style>
 </head>
-<body class="min-h-screen px-4 py-8 md:py-10">
-  <div class="max-w-3xl mx-auto">
-    <header class="text-center mb-8">
-      <div class="inline-flex items-center gap-2 bg-[#ffe66d] border-2 border-slate-900 rounded-full px-4 py-1 text-xs font-extrabold tracking-wide shadow-[3px_3px_0px_#0f172a] mb-3">
+<body class="min-h-screen px-3 sm:px-4 py-6 sm:py-8 md:py-10">
+  <div class="max-w-3xl mx-auto w-full">
+    <header class="text-center mb-5 sm:mb-6">
+      <div class="inline-flex items-center gap-2 bg-[#ffe66d] border-2 border-slate-900 rounded-full px-3.5 py-1 text-[11px] sm:text-xs font-extrabold tracking-wide shadow-[3px_3px_0px_#0f172a] mb-3">
         ❄️ WINTER HACKS EDITION
       </div>
-      <h1 class="font-display text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight break-words">
         Secret Santa, Sorted
       </h1>
-      <p class="text-slate-700 font-medium text-sm md:text-base mt-2 max-w-md mx-auto">
+      <p class="text-slate-700 font-medium text-xs sm:text-sm md:text-base mt-2 max-w-md mx-auto">
         The digital chit box that blocks awkward pairs, keeps matches secret, and fixes last-minute dropouts.
       </p>
     </header>
 
-    <main class="jelly-card p-5 md:p-7 mb-6">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-        <div>
-          <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
-          <input id="budget" type="number" value="500" class="jelly-input px-3.5 py-2 w-32 text-sm font-bold" />
+    <!-- 3-Section Navigation + Quick Menu -->
+    <nav class="relative flex items-stretch sm:items-center justify-between gap-2 mb-5 sm:mb-6">
+      <div class="grid grid-cols-3 gap-1.5 sm:gap-2 flex-1 min-w-0">
+        <button id="tab-home" onclick="switchTab('home')" class="tab-active border-2 border-slate-900 rounded-2xl py-2 sm:py-2.5 px-1.5 sm:px-3 text-[11px] sm:text-xs md:text-sm font-extrabold transition truncate">
+          🏠 Home
+        </button>
+        <button id="tab-guide" onclick="switchTab('guide')" class="tab-idle border-2 border-slate-900 rounded-2xl py-2 sm:py-2.5 px-1.5 sm:px-3 text-[11px] sm:text-xs md:text-sm font-extrabold transition truncate">
+          📖 Guide
+        </button>
+        <button id="tab-play" onclick="switchTab('play')" class="tab-idle border-2 border-slate-900 rounded-2xl py-2 sm:py-2.5 px-1.5 sm:px-3 text-[11px] sm:text-xs md:text-sm font-extrabold transition truncate">
+          🎁 Play
+        </button>
+      </div>
+
+      <div class="relative shrink-0">
+        <button onclick="toggleMenu(event)" aria-label="Section menu" class="border-2 border-slate-900 bg-white rounded-2xl h-full min-h-[38px] sm:min-h-[42px] w-[40px] sm:w-[44px] flex items-center justify-center font-extrabold shadow-[2px_2px_0px_#0f172a]">
+          ⋮
+        </button>
+        <div id="quick-menu" class="hidden absolute right-0 mt-2 w-52 max-w-[85vw] bg-white border-2 border-slate-900 rounded-2xl shadow-[4px_4px_0px_#0f172a] p-1.5 z-30 text-xs font-bold">
+          <button onclick="switchTab('home'); closeMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#e0f2fe]">🏠 Home &amp; About</button>
+          <button onclick="switchTab('guide'); closeMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#e0f2fe]">📖 How to Play</button>
+          <button onclick="switchTab('play'); closeMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#e0f2fe]">🎁 Play &amp; Results</button>
+          <button onclick="loadSample(); switchTab('play'); closeMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#ffe66d]">✨ Load Sample Group</button>
         </div>
-        <div class="flex flex-wrap gap-2.5">
-          <button onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5">
-            Load Sample Friends
-          </button>
-          <button onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5">
-            🎁 Run Secret Santa Draw
-          </button>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: HOME -->
+    <section id="section-home" class="jelly-card p-4 sm:p-5 md:p-7 space-y-4 sm:space-y-5">
+      <div>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2">What is Secret Santa?</h2>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          If this is your first time: Secret Santa is a gift-exchange game where everyone pulls one hidden name and buys a surprise gift for that person within a shared budget—without spoiling who has whom.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <div class="bg-[#f0f9ff] border-2 border-slate-900 rounded-2xl p-4">
+          <h3 class="font-extrabold text-sm text-slate-900 mb-1.5">What we do differently</h3>
+          <ul class="text-xs text-slate-700 space-y-1.5 font-medium">
+            <li>• <strong>Off-limits pairs:</strong> Blocks siblings, partners, or awkward matches automatically.</li>
+            <li>• <strong>Tap-to-peek envelopes:</strong> Keeps matches hidden on shared screens.</li>
+            <li>• <strong>Zero-reshuffle dropouts:</strong> Splices out a cancelled friend without resetting everyone else.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#fffbeb] border-2 border-slate-900 rounded-2xl p-4">
+          <h3 class="font-extrabold text-sm text-slate-900 mb-1.5">Why AWS Lambda?</h3>
+          <p class="text-xs text-slate-700 leading-relaxed font-medium">
+            Cycle validation, blocked-pair constraints, and dropout splicing run serverless in Python on AWS Lambda so rules stay consistent across devices—with a local browser fallback if the network drops during a live demo.
+          </p>
         </div>
       </div>
 
-      <div class="mb-5">
-        <div class="flex items-center justify-between mb-2">
-          <h2 class="text-sm font-extrabold text-slate-900">1. Who's playing?</h2>
-          <button onclick="addParticipantRow()" class="text-xs font-bold text-[#0284c7] hover:underline">+ Add friend</button>
+      <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-1">
+        <button onclick="switchTab('guide')" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-sm px-4 py-2.5 w-full sm:w-auto">
+          Read How to Play →
+        </button>
+        <button onclick="loadSample(); switchTab('play');" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-sm px-5 py-2.5 w-full sm:w-auto">
+          🎁 Start with Sample Friends
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOW TO PLAY -->
+    <section id="section-guide" class="hidden jelly-card p-4 sm:p-5 md:p-7 space-y-4">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">How to Play in 4 Steps</h2>
+      <ol class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-slate-700">
+        <li class="bg-[#f8fafc] border-2 border-slate-900 rounded-2xl p-3.5">
+          <span class="font-extrabold text-slate-900">1. Set your budget &amp; friends:</span> Open <strong>Play</strong>, pick a budget (e.g., ₹500), and add at least 3 names, cities, vibes, and wishlist hints.
+        </li>
+        <li class="bg-[#f8fafc] border-2 border-slate-900 rounded-2xl p-3.5">
+          <span class="font-extrabold text-slate-900">2. Add off-limits pairs (optional):</span> Put one pair per line like <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold">Riya, Arjun</code> so they never draw each other.
+        </li>
+        <li class="bg-[#f8fafc] border-2 border-slate-900 rounded-2xl p-3.5">
+          <span class="font-extrabold text-slate-900">3. Run the draw &amp; peek privately:</span> Tap <strong>Run Secret Santa Draw</strong>, then let each friend tap only their own envelope.
+        </li>
+        <li class="bg-[#f8fafc] border-2 border-slate-900 rounded-2xl p-3.5">
+          <span class="font-extrabold text-slate-900">4. Handle last-minute dropouts:</span> Pick who cancelled in the dropdown and tap <strong>Dropped out?</strong> to repair the loop cleanly.
+        </li>
+      </ol>
+      <button onclick="switchTab('play')" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-sm px-5 py-2.5 w-full sm:w-auto">
+        Go to Play &amp; Results →
+      </button>
+    </section>
+
+    <!-- SECTION 3: PLAY & RESULTS -->
+    <section id="section-play" class="hidden space-y-5 sm:space-y-6">
+      <div class="jelly-card p-4 sm:p-5 md:p-7">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 mb-6">
+          <div class="w-full sm:w-auto">
+            <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
+            <input id="budget" type="number" value="500" class="jelly-input px-3.5 py-2 w-full sm:w-32 text-sm font-bold" />
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
+            <button onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto">
+              Load Sample Friends
+            </button>
+            <button onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto">
+              🎁 Run Secret Santa Draw
+            </button>
+          </div>
         </div>
-        <div id="participants-list" class="space-y-2.5"></div>
+
+        <div class="mb-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-sm font-extrabold text-slate-900">1. Who's playing?</h2>
+            <button onclick="addParticipantRow()" class="text-xs font-bold text-[#0284c7] hover:underline shrink-0">+ Add friend</button>
+          </div>
+          <div id="participants-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t-2 border-dashed border-slate-300">
+          <label for="blocked-pairs" class="block text-sm font-extrabold text-slate-900 mb-1">2. Off-limits pairs (optional)</label>
+          <p class="text-xs text-slate-500 font-medium mb-2">Write one pair per line like <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">Riya, Arjun</code> so they never draw each other.</p>
+          <textarea id="blocked-pairs" rows="2" placeholder="Riya, Arjun" class="jelly-input w-full px-3.5 py-2 text-sm font-medium"></textarea>
+        </div>
       </div>
 
-      <div class="pt-4 border-t-2 border-dashed border-slate-300">
-        <label for="blocked-pairs" class="block text-sm font-extrabold text-slate-900 mb-1">2. Off-limits pairs (optional)</label>
-        <p class="text-xs text-slate-500 font-medium mb-2">Write one pair per line like <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">Riya, Arjun</code> so they never draw each other.</p>
-        <textarea id="blocked-pairs" rows="2" placeholder="Riya, Arjun" class="jelly-input w-full px-3.5 py-2 text-sm font-medium"></textarea>
-      </div>
-    </main>
+      <div id="status-box" class="hidden p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-xs sm:text-sm shadow-[4px_4px_0px_#0f172a] break-words"></div>
 
-    <div id="status-box" class="hidden mb-6 p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-sm shadow-[4px_4px_0px_#0f172a]"></div>
-
-    <section id="results-section" class="hidden jelly-card p-5 md:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 class="font-display text-2xl font-bold text-slate-900">Folded Envelopes</h2>
-          <p class="text-xs text-slate-600 font-medium">Tap your own envelope to peek privately.</p>
+      <div id="results-section" class="hidden jelly-card p-4 sm:p-5 md:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="min-w-0">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Folded Envelopes</h2>
+            <p class="text-xs text-slate-600 font-medium">Tap your own envelope to peek privately.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 bg-[#fff1f2] border-2 border-slate-900 rounded-2xl p-1.5 w-full sm:w-auto">
+            <select id="dropout-select" class="bg-transparent text-xs font-bold px-2 py-1.5 outline-none flex-1 sm:flex-initial min-w-0"></select>
+            <button onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">
+              Dropped out?
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2 bg-[#fff1f2] border-2 border-slate-900 rounded-2xl p-1.5">
-          <select id="dropout-select" class="bg-transparent text-xs font-bold px-2 py-1 outline-none"></select>
-          <button onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl">
-            Dropped out?
-          </button>
-        </div>
+        <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
       </div>
-      <div id="cards-grid" class="grid sm:grid-cols-2 gap-4"></div>
     </section>
   </div>
 
@@ -136,19 +243,54 @@
     let currentResults = [];
     let participantMeta = {};
 
+    function switchTab(tab) {
+      const sections = {
+        home: document.getElementById("section-home"),
+        guide: document.getElementById("section-guide"),
+        play: document.getElementById("section-play")
+      };
+      const buttons = {
+        home: document.getElementById("tab-home"),
+        guide: document.getElementById("tab-guide"),
+        play: document.getElementById("tab-play")
+      };
+      Object.keys(sections).forEach(key => {
+        const active = key === tab;
+        sections[key].classList.toggle("hidden", !active);
+        buttons[key].className = `${active ? "tab-active" : "tab-idle"} border-2 border-slate-900 rounded-2xl py-2 sm:py-2.5 px-1.5 sm:px-3 text-[11px] sm:text-xs md:text-sm font-extrabold transition truncate`;
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMenu(e) {
+      if (e) e.stopPropagation();
+      document.getElementById("quick-menu").classList.toggle("hidden");
+    }
+
+    function closeMenu() {
+      document.getElementById("quick-menu").classList.add("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("quick-menu");
+      if (menu && !menu.classList.contains("hidden") && !e.target.closest("#quick-menu") && !e.target.closest('[aria-label="Section menu"]')) {
+        menu.classList.add("hidden");
+      }
+    });
+
     function addParticipantRow(name = "", city = "", vibe = "cozy", wishlist = "") {
       const div = document.createElement("div");
-      div.className = "grid grid-cols-2 md:grid-cols-4 gap-2 participant-row";
+      div.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 participant-row";
       div.innerHTML = `
-        <input placeholder="Name" value="${name}" class="p-name jelly-input px-3 py-2 text-sm font-semibold" />
-        <input placeholder="City" value="${city}" class="p-city jelly-input px-3 py-2 text-sm font-medium" />
-        <select class="p-vibe jelly-input px-3 py-2 text-sm font-semibold">
+        <input placeholder="Name" value="${name}" class="p-name jelly-input px-3 py-2 text-sm font-semibold w-full" />
+        <input placeholder="City" value="${city}" class="p-city jelly-input px-3 py-2 text-sm font-medium w-full" />
+        <select class="p-vibe jelly-input px-3 py-2 text-sm font-semibold w-full">
           <option value="cozy" ${vibe==="cozy"?"selected":""}>Cozy vibe</option>
           <option value="tech" ${vibe==="tech"?"selected":""}>Tech vibe</option>
           <option value="foodie" ${vibe==="foodie"?"selected":""}>Foodie vibe</option>
           <option value="creative" ${vibe==="creative"?"selected":""}>Creative vibe</option>
         </select>
-        <input placeholder="Wishlist hint" value="${wishlist}" class="p-wish jelly-input px-3 py-2 text-sm font-medium" />
+        <input placeholder="Wishlist hint" value="${wishlist}" class="p-wish jelly-input px-3 py-2 text-sm font-medium w-full" />
       `;
       document.getElementById("participants-list").appendChild(div);
     }
@@ -190,7 +332,7 @@
 
     function showStatus(msg, type = "info") {
       const box = document.getElementById("status-box");
-      box.className = "mb-6 p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-sm shadow-[4px_4px_0px_#0f172a]";
+      box.className = "p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-xs sm:text-sm shadow-[4px_4px_0px_#0f172a] break-words";
       if (type === "success") box.classList.add("bg-[#2ec4b6]", "text-slate-900");
       else if (type === "error") box.classList.add("bg-[#ffccd5]", "text-slate-900");
       else box.classList.add("bg-[#ffe66d]", "text-slate-900");
@@ -251,98 +393,4 @@
 
       showStatus("Drawing matches via AWS Lambda...", "info");
       try {
-        const data = await callLambda({ action: "draw", budget, blockedPairs, participants });
-        const normalized = normalizeAssignments(data);
-        if (normalized) {
-          currentResults = normalized;
-          renderResults("Draw complete via AWS Lambda! All blocked pairs were respected.");
-          return;
-        }
-      } catch (err) {
-        // Fall back to local draw so demo flow stays unbroken
-      }
-
-      const local = localDraw(participants, blockedPairs);
-      if (!local) return showStatus("Too many blocked pairs — no valid match possible.", "error");
-      currentResults = local;
-      renderResults("Draw complete (local fallback)! All blocked pairs were respected.");
-    }
-
-    function renderResults(note) {
-      showStatus(note, "success");
-      const grid = document.getElementById("cards-grid");
-      const select = document.getElementById("dropout-select");
-      grid.innerHTML = "";
-      select.innerHTML = "";
-      const budget = document.getElementById("budget").value;
-
-      currentResults.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.giver;
-        opt.textContent = `${item.giver} cancels`;
-        select.appendChild(opt);
-
-        const card = document.createElement("div");
-        card.className = "envelope-card p-4 cursor-pointer";
-        card.onclick = () => {
-          card.querySelector(".secret-body").classList.toggle("hidden");
-          card.querySelector(".tap-hint").classList.toggle("hidden");
-        };
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-display text-lg font-bold text-slate-900">${item.giver}'s Envelope</span>
-            <span class="bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full">₹${budget}</span>
-          </div>
-          <div class="tap-hint mt-2 inline-block bg-white border-2 border-dashed border-slate-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600">
-            Tap to peek privately 👀
-          </div>
-          <div class="secret-body hidden mt-3 pt-3 border-t-2 border-dashed border-slate-300 text-xs space-y-1.5">
-            <div><span class="font-bold text-slate-500">You are buying for:</span> <span class="text-sm font-extrabold text-[#ff4d6d]">${item.receiver}</span> (${item.city})</div>
-            <div><span class="font-bold text-slate-500">Wishlist:</span> ${item.wishlist}</div>
-            <div class="bg-[#ffe66d] border-2 border-slate-900 rounded-xl px-2.5 py-1.5 font-bold mt-2">
-              💡 Gift idea: ${item.giftIdea}
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-      document.getElementById("results-section").classList.remove("hidden");
-    }
-
-    async function handleDropout() {
-      const dropped = document.getElementById("dropout-select").value;
-      if (currentResults.length <= 3) return showStatus("Need at least 3 people left to keep the loop valid.", "error");
-
-      try {
-        const data = await callLambda({ action: "dropout", dropped, assignments: currentResults });
-        const normalized = normalizeAssignments(data);
-        if (normalized) {
-          currentResults = normalized;
-          renderResults(`Fixed via AWS Lambda! ${dropped} removed silently.`);
-          return;
-        }
-      } catch (err) {
-        // Fall back to local O(1) patch
-      }
-
-      const currentMap = Object.fromEntries(currentResults.map(r => [r.giver, r.receiver]));
-      const giverToDropped = currentResults.find(r => r.receiver === dropped)?.giver;
-      const receiverOfDropped = currentMap[dropped];
-      currentResults = currentResults
-        .filter(r => r.giver !== dropped)
-        .map(r => r.giver === giverToDropped
-          ? {
-              ...r,
-              receiver: receiverOfDropped,
-              city: participantMeta[receiverOfDropped]?.city || "Online",
-              wishlist: participantMeta[receiverOfDropped]?.wishlist || "Surprise me!"
-            }
-          : r
-        );
-      renderResults(`Fixed silently! ${dropped} removed — only ${giverToDropped}'s match changed.`);
-    }
-
-    loadSample();
-  </script>
-</body>
-</html>
+        const data = a
