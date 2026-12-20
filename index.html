@@ -101,11 +101,7 @@
     </header>
 
     <main id="setup-card" class="jelly-card p-4 sm:p-5 md:p-7 mb-5 sm:mb-6">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-        <div class="sm:col-span-2">
-          <label for="api-endpoint" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">API Gateway / Lambda URL</label>
-          <input id="api-endpoint" type="url" value="https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/" class="jelly-input px-3.5 py-2 w-full text-xs sm:text-sm font-semibold" />
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-1 gap-3 mb-5">
         <div>
           <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
           <input id="budget" type="number" min="1" value="500" class="jelly-input px-3.5 py-2 w-full text-sm font-bold" />
@@ -150,12 +146,11 @@
 
     <section id="how-it-works" class="jelly-card p-4 sm:p-5 md:p-6">
       <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">How It Works</h2>
-      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop. Paste an API Gateway HTTP API URL above if you want live AWS responses; if the endpoint returns 403/CORS, the app automatically falls back to a local solver so your demo still runs.</p>
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop.</p>
     </section>
   </div>
 
   <script>
-    const DEFAULT_API_URL = "https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/";
     const IDEAS = {
       cozy: "Fleece throw blanket",
       tech: "Braided fast cable",
@@ -165,12 +160,6 @@
 
     let currentResults = [];
     let participantMeta = {};
-
-    function getApiUrl() {
-      const input = document.getElementById("api-endpoint");
-      const val = input ? input.value.trim() : "";
-      return val || DEFAULT_API_URL;
-    }
 
     function openDrawer() {
       document.getElementById("drawer-backdrop").classList.remove("hidden");
@@ -311,59 +300,19 @@
       return null;
     }
 
-    async function callApi(payload) {
-      const url = getApiUrl();
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
-    }
-
-    function normalizeAssignments(data) {
-      const list = Array.isArray(data)
-        ? data
-        : (data?.assignments || data?.matches || data?.results || []);
-      if (!Array.isArray(list) || !list.length) return null;
-      return list.map((item) => {
-        const receiver = item.receiver || item.to || item.recipient;
-        const meta = participantMeta[receiver] || {};
-        return {
-          giver: item.giver || item.from,
-          receiver,
-          city: item.city || meta.city || "Online",
-          wishlist: item.wishlist || meta.wishlist || "Surprise me!",
-          giftIdea: item.giftIdea || item.gift_idea || IDEAS[meta.vibe] || "Winter mug"
-        };
-      });
-    }
-
-    async function runDraw() {
+    function runDraw() {
       const { participants, blockedPairs } = getFormData();
       if (participants.length < 3) {
         showStatus("Add at least 3 friends to start the draw!", "error");
         return;
       }
-      const budget = Number(document.getElementById("budget").value) || 500;
-      showStatus("Drawing matches...", "info");
-      try {
-        const data = await callApi({ action: "draw", budget, blockedPairs, participants });
-        const normalized = normalizeAssignments(data);
-        if (normalized) {
-          currentResults = normalized;
-          renderResults("Draw complete via API! All exclusions were respected.");
-          return;
-        }
-      } catch (_) {}
       const local = localDraw(participants, blockedPairs);
       if (!local) {
         showStatus("Too many exclusions — no valid match possible.", "error");
         return;
       }
       currentResults = local;
-      renderResults("Draw complete (local fallback while API returns 403/CORS).");
+      renderResults("Draw complete! All exclusions were respected.");
     }
 
     function renderResults(note) {
@@ -394,7 +343,7 @@
 
         const badge = document.createElement("span");
         badge.className = "bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0";
-                badge.textContent = `₹${budget}`;
+        badge.textContent = `₹${budget}`;
         top.append(title, badge);
 
         const hint = document.createElement("p");
