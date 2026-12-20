@@ -146,11 +146,12 @@
 
     <section id="how-it-works" class="jelly-card p-4 sm:p-5 md:p-6">
       <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">How It Works</h2>
-      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop.</p>
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop. The matching runs on an AWS Lambda function (Python) behind a Function URL. If it can't be reached, the app falls back to a local solver so the demo still works.</p>
     </section>
   </div>
 
   <script>
+    const API_URL = "https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/";
     const IDEAS = {
       cozy: "Fleece throw blanket",
       tech: "Braided fast cable",
@@ -300,19 +301,58 @@
       return null;
     }
 
-    function runDraw() {
+    async function callApi(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    function normalizeAssignments(data) {
+      const list = Array.isArray(data)
+        ? data
+        : (data?.assignments || data?.matches || data?.results || []);
+      if (!Array.isArray(list) || !list.length) return null;
+      return list.map((item) => {
+        const receiver = item.receiver || item.to || item.recipient;
+        const meta = participantMeta[receiver] || {};
+        return {
+          giver: item.giver || item.from,
+          receiver,
+          city: item.city || meta.city || "Online",
+          wishlist: item.wishlist || meta.wishlist || "Surprise me!",
+          giftIdea: item.giftIdea || item.gift_idea || IDEAS[meta.vibe] || "Winter mug"
+        };
+      });
+    }
+
+    async function runDraw() {
       const { participants, blockedPairs } = getFormData();
       if (participants.length < 3) {
         showStatus("Add at least 3 friends to start the draw!", "error");
         return;
       }
+      const budget = Number(document.getElementById("budget").value) || 500;
+      showStatus("Drawing matches on AWS Lambda...", "info");
+      try {
+        const data = await callApi({ action: "draw", budget, blockedPairs, participants });
+        const normalized = normalizeAssignments(data);
+        if (normalized) {
+          currentResults = normalized;
+          renderResults("Draw complete via AWS Lambda! All exclusions were respected.");
+          return;
+        }
+      } catch (_) {}
       const local = localDraw(participants, blockedPairs);
       if (!local) {
         showStatus("Too many exclusions — no valid match possible.", "error");
         return;
       }
       currentResults = local;
-      renderResults("Draw complete! All exclusions were respected.");
+      renderResults("Draw complete (local fallback, AWS Lambda unreachable).");
     }
 
     function renderResults(note) {
@@ -358,40 +398,4 @@
           `💡 Idea: ${item.giftIdea}`
         ].forEach((t) => {
           const p = document.createElement("p");
-          p.textContent = t;
-          reveal.appendChild(p);
-        });
-
-        card.addEventListener("click", () => {
-          reveal.classList.toggle("hidden");
-          hint.classList.toggle("hidden");
-        });
-
-        card.append(top, hint, reveal);
-        grid.appendChild(card);
-      });
-    }
-
-    function handleDropout() {
-      const name = document.getElementById("dropout-select").value;
-      if (!name) return;
-      document.querySelectorAll(".participant-row").forEach((r) => {
-        if (r.querySelector(".p-name").value.trim() === name) r.remove();
-      });
-      const { participants, blockedPairs } = getFormData();
-      if (participants.length < 3) {
-        document.getElementById("results-section").classList.add("hidden");
-        showStatus("Fewer than 3 players left. Add someone to redraw.", "error");
-        return;
-      }
-      const local = localDraw(participants, blockedPairs);
-      if (!local) {
-        showStatus("No valid match with these exclusions.", "error");
-        return;
-      }
-      currentResults = local;
-      renderResults(`${name} dropped out. Fresh loop drawn.`);
-    }
-  </script>
-</body>
-</html>
+          p.textContent
