@@ -16,10 +16,7 @@
       --mint: #2ec4b6;
       --butter: #ffe66d;
     }
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--sky);
@@ -34,26 +31,16 @@
       border-radius: 24px;
       box-shadow: 4px 4px 0px #1e293b;
     }
-    @media (min-width: 640px) {
-      .jelly-card { box-shadow: 6px 6px 0px #1e293b; }
-    }
+    @media (min-width: 640px) { .jelly-card { box-shadow: 6px 6px 0px #1e293b; } }
     .jelly-btn {
       border: 2.5px solid var(--ink);
       border-radius: 16px;
       box-shadow: 3px 3px 0px var(--ink);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    @media (min-width: 640px) {
-      .jelly-btn { box-shadow: 4px 4px 0px var(--ink); }
-    }
-    .jelly-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px var(--ink);
-    }
-    .jelly-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink);
-    }
+    @media (min-width: 640px) { .jelly-btn { box-shadow: 4px 4px 0px var(--ink); } }
+    .jelly-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px var(--ink); }
+    .jelly-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
     .jelly-input {
       background: #f8fafc;
       border: 2px solid var(--ink);
@@ -61,10 +48,7 @@
       outline: none;
       min-width: 0;
     }
-    .jelly-input:focus {
-      background: #ffffff;
-      box-shadow: 3px 3px 0px #7dd3fc;
-    }
+    .jelly-input:focus { background: #ffffff; box-shadow: 3px 3px 0px #7dd3fc; }
     .envelope-card {
       background: #f0f9ff;
       border: 2.5px solid var(--ink);
@@ -72,14 +56,10 @@
       box-shadow: 4px 4px 0px #1e293b;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .envelope-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 6px 6px 0px #1e293b;
-    }
+    .envelope-card:hover { transform: translateY(-2px); box-shadow: 6px 6px 0px #1e293b; }
   </style>
 </head>
 <body class="min-h-screen px-3 sm:px-4 py-5 sm:py-8 md:py-10">
-  <!-- Top Navigation Bar -->
   <div class="max-w-3xl mx-auto mb-5 sm:mb-6 w-full">
     <div class="flex items-center justify-between gap-2 bg-white border-[2.5px] border-slate-900 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 shadow-[4px_4px_0px_#1e293b]">
       <a href="#top" class="flex items-center gap-2 font-display text-base sm:text-lg font-bold text-slate-900 min-w-0 truncate">
@@ -94,7 +74,6 @@
     </div>
   </div>
 
-  <!-- Slide-over Drawer -->
   <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-slate-900/50 z-40"></div>
   <aside id="nav-drawer" class="hidden fixed top-0 right-0 h-dvh w-80 max-w-[90vw] bg-white border-l-[2.5px] border-slate-900 z-50 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto">
     <div>
@@ -102,51 +81,23 @@
         <span class="font-display text-xl font-bold text-slate-900">🎁 Menu</span>
         <button type="button" onclick="closeDrawer()" aria-label="Close menu" class="border-2 border-slate-900 hover:bg-[#ffe66d] rounded-xl w-9 h-9 font-extrabold text-sm">✕</button>
       </div>
-
       <nav class="space-y-2.5 text-sm font-extrabold">
-        <button type="button" onclick="goTo('#setup-card')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition">
-          <span>Create Draw</span>
-          <span>›</span>
-        </button>
-        <button type="button" onclick="goTo('#participants-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition">
-          <span>Friends &amp; Wishlists</span>
-          <span>›</span>
-        </button>
-        <button type="button" onclick="goTo('#blocked-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition">
-          <span>Exclusions</span>
-          <span>›</span>
-        </button>
-        <button type="button" onclick="goTo('#results-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition">
-          <span>Folded Envelopes</span>
-          <span>›</span>
-        </button>
-        <button type="button" onclick="goTo('#how-it-works')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition">
-          <span>How It Works</span>
-          <span>›</span>
-        </button>
-        <button type="button" onclick="loadSample(); closeDrawer(); goTo('#setup-card');" class="w-full flex items-center justify-between bg-[#ffe66d] hover:bg-[#fde047] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition">
-          <span>Load Sample Friends</span>
-          <span>›</span>
-        </button>
+        <button type="button" onclick="goTo('#setup-card')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Create Draw</span><span>›</span></button>
+        <button type="button" onclick="goTo('#participants-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Friends &amp; Wishlists</span><span>›</span></button>
+        <button type="button" onclick="goTo('#blocked-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Exclusions</span><span>›</span></button>
+        <button type="button" onclick="goTo('#results-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Folded Envelopes</span><span>›</span></button>
+        <button type="button" onclick="goTo('#how-it-works')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>How It Works</span><span>›</span></button>
+        <button type="button" onclick="loadSample(); closeDrawer(); goTo('#setup-card');" class="w-full flex items-center justify-between bg-[#ffe66d] hover:bg-[#fde047] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Load Sample Friends</span><span>›</span></button>
       </nav>
     </div>
-
-    <p class="text-xs text-slate-500 font-medium pt-6">
-      Winter Hacks Edition
-    </p>
+    <p class="text-xs text-slate-500 font-medium pt-6">Winter Hacks Edition</p>
   </aside>
 
   <div id="top" class="max-w-3xl mx-auto w-full">
     <header class="text-center mb-6 sm:mb-8 px-1">
-      <div class="inline-flex items-center gap-2 bg-[#ffe66d] border-2 border-slate-900 rounded-full px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-extrabold tracking-wide shadow-[3px_3px_0px_#0f172a] mb-3">
-        ❄️ WINTER HACKS EDITION
-      </div>
-      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
-        Secret Santa, Sorted
-      </h1>
-      <p class="text-slate-700 font-medium text-xs sm:text-sm md:text-base mt-2 max-w-md mx-auto">
-        Fair gift matches across cities, private tap-to-peek envelopes, and clean dropout fixes.
-      </p>
+      <div class="inline-flex items-center gap-2 bg-[#ffe66d] border-2 border-slate-900 rounded-full px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-extrabold tracking-wide shadow-[3px_3px_0px_#0f172a] mb-3">❄️ WINTER HACKS EDITION</div>
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Secret Santa, Sorted</h1>
+      <p class="text-slate-700 font-medium text-xs sm:text-sm md:text-base mt-2 max-w-md mx-auto">Fair gift matches across cities, private tap-to-peek envelopes, and clean dropout fixes.</p>
     </header>
 
     <main id="setup-card" class="jelly-card p-4 sm:p-5 md:p-7 mb-5 sm:mb-6">
@@ -155,13 +106,9 @@
           <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
           <input id="budget" type="number" value="500" class="jelly-input px-3.5 py-2 w-full sm:w-32 text-sm font-bold" />
         </div>
-        <div class="flex flex-col xs:flex-row sm:flex-row gap-2.5 w-full sm:w-auto">
-          <button type="button" onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto">
-            Load Sample Friends
-          </button>
-          <button type="button" onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto">
-            🎁 Run Secret Santa Draw
-          </button>
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
+          <button type="button" onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto">Load Sample Friends</button>
+          <button type="button" onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto">🎁 Run Secret Santa Draw</button>
         </div>
       </div>
 
@@ -190,9 +137,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2 bg-[#fff1f2] border-2 border-slate-900 rounded-2xl p-1.5 w-full sm:w-auto">
           <select id="dropout-select" class="bg-transparent text-xs font-bold px-2 py-1.5 outline-none flex-1 sm:flex-initial min-w-0"></select>
-          <button type="button" onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">
-            Dropped out?
-          </button>
+          <button type="button" onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">Dropped out?</button>
         </div>
       </div>
       <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
@@ -200,9 +145,7 @@
 
     <section id="how-it-works" class="jelly-card p-4 sm:p-5 md:p-6">
       <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">How It Works</h2>
-      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-        Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop. Each person opens only their own card, and if someone cancels, the loop splices around them without reshuffling the whole group.
-      </p>
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop. Each person opens only their own card, and if someone cancels, the loop splices around them without reshuffling the whole group.</p>
     </section>
   </div>
 
@@ -216,43 +159,42 @@
       document.getElementById("nav-drawer").classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
     }
-
     function closeDrawer() {
       document.getElementById("drawer-backdrop").classList.add("hidden");
       document.getElementById("nav-drawer").classList.add("hidden");
       document.body.classList.remove("overflow-hidden");
     }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDrawer();
-    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
     function goTo(selector) {
       closeDrawer();
       const el = document.querySelector(selector);
-      if (el) {
-        if (el.classList.contains("hidden")) {
-          showStatus("Run a draw first to generate envelopes.", "info");
-          document.getElementById("setup-card").scrollIntoView({ behavior: "smooth", block: "start" });
-          return;
-        }
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!el) return;
+      if (selector === "#results-section" && el.classList.contains("hidden")) {
+        showStatus("Run a draw first to generate envelopes.", "info");
+        document.getElementById("setup-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
       }
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function escapeAttr(val) {
+      return String(val).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     }
 
     function addParticipantRow(name = "", city = "", vibe = "cozy", wishlist = "") {
       const div = document.createElement("div");
       div.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 participant-row";
       div.innerHTML = `
-        <input placeholder="Name" value="${name}" class="p-name jelly-input px-3 py-2 text-sm font-semibold w-full" />
-        <input placeholder="City" value="${city}" class="p-city jelly-input px-3 py-2 text-sm font-medium w-full" />
+        <input placeholder="Name" value="${escapeAttr(name)}" class="p-name jelly-input px-3 py-2 text-sm font-semibold w-full" />
+        <input placeholder="City" value="${escapeAttr(city)}" class="p-city jelly-input px-3 py-2 text-sm font-medium w-full" />
         <select class="p-vibe jelly-input px-3 py-2 text-sm font-semibold w-full">
           <option value="cozy" ${vibe==="cozy"?"selected":""}>Cozy vibe</option>
           <option value="tech" ${vibe==="tech"?"selected":""}>Tech vibe</option>
           <option value="foodie" ${vibe==="foodie"?"selected":""}>Foodie vibe</option>
           <option value="creative" ${vibe==="creative"?"selected":""}>Creative vibe</option>
         </select>
-        <input placeholder="Wishlist hint" value="${wishlist}" class="p-wish jelly-input px-3 py-2 text-sm font-medium w-full" />
+        <input placeholder="Wishlist hint" value="${escapeAttr(wishlist)}" class="p-wish jelly-input px-3 py-2 text-sm font-medium w-full" />
       `;
       document.getElementById("participants-list").appendChild(div);
     }
@@ -363,7 +305,7 @@
           return;
         }
       } catch (err) {
-        // Local fallback
+        // Fallback to local draw while Function URL returns 403
       }
 
       const local = localDraw(participants, blockedPairs);
@@ -374,8 +316,10 @@
 
     function renderResults(note) {
       showStatus(note, "success");
+      const section = document.getElementById("results-section");
       const grid = document.getElementById("cards-grid");
       const select = document.getElementById("dropout-select");
+      section.classList.remove("hidden");
       grid.innerHTML = "";
       select.innerHTML = "";
       const budget = document.getElementById("budget").value;
@@ -397,10 +341,16 @@
             <span class="font-display text-base sm:text-lg font-bold text-slate-900 truncate">${item.giver}'s Envelope</span>
             <span class="bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0">₹${budget}</span>
           </div>
-          <div class="tap-hint mt-2 inline-block bg-white border-2 border-dashed border-slate-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600">
-            Tap to peek privately 👀
-          </div>
+          <div class="tap-hint mt-2 inline-block bg-white border-2 border-dashed border-slate-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600">Tap to peek privately 👀</div>
           <div class="secret-body hidden mt-3 pt-3 border-t-2 border-dashed border-slate-300 text-xs space-y-1.5 break-words">
             <div><span class="font-bold text-slate-500">You are buying for:</span> <span class="text-sm font-extrabold text-[#ff4d6d]">${item.receiver}</span> (${item.city})</div>
             <div><span class="font-bold text-slate-500">Wishlist:</span> ${item.wishlist}</div>
-            <div class="bg-[#ffe66d] border
+            <div class="bg-[#ffe66d] border-2 border-slate-900 rounded-xl px-2.5 py-1.5 font-bold">Gift idea: ${item.giftIdea}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function handleDropout() {
+ 
