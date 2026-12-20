@@ -60,42 +60,39 @@
   </style>
 </head>
 <body class="min-h-screen px-3 sm:px-4 py-5 sm:py-8 md:py-10">
-  <!-- Top Navigation Bar -->
   <div class="max-w-3xl mx-auto mb-5 sm:mb-6 w-full">
     <div class="flex items-center justify-between gap-2 bg-white border-[2.5px] border-slate-900 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 shadow-[4px_4px_0px_#1e293b]">
       <a href="#top" class="flex items-center gap-2 font-display text-base sm:text-lg font-bold text-slate-900 min-w-0 truncate">
         <span class="shrink-0">🎁</span>
         <span class="truncate">Secret Santa, Sorted</span>
       </a>
-      <button type="button" onclick="openDrawer()" aria-label="Open menu" class="shrink-0 border-2 border-slate-900 bg-[#f8fafc] hover:bg-[#ffe66d] transition rounded-xl w-10 h-10 flex flex-col items-center justify-center gap-1.5 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
-        <span class="w-5 h-0.5 bg-slate-900 rounded pointer-events-none"></span>
-        <span class="w-5 h-0.5 bg-slate-900 rounded pointer-events-none"></span>
-        <span class="w-5 h-0.5 bg-slate-900 rounded pointer-events-none"></span>
+      <button type="button" onclick="openDrawer()" aria-label="Open menu" class="shrink-0 border-2 border-slate-900 bg-[#f8fafc] hover:bg-[#ffe66d] transition rounded-xl w-10 h-10 flex flex-col items-center justify-center gap-1.5 shadow-[2px_2px_0px_#0f172a]">
+        <span class="w-5 h-0.5 bg-slate-900 rounded"></span>
+        <span class="w-5 h-0.5 bg-slate-900 rounded"></span>
+        <span class="w-5 h-0.5 bg-slate-900 rounded"></span>
       </button>
     </div>
   </div>
 
-  <!-- Slide-over Drawer -->
   <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-slate-900/50 z-40"></div>
   <aside id="nav-drawer" class="hidden fixed top-0 right-0 h-dvh w-80 max-w-[90vw] bg-white border-l-[2.5px] border-slate-900 z-50 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto">
     <div>
       <div class="flex items-center justify-between pb-4 mb-4 border-b-2 border-slate-200">
         <span class="font-display text-xl font-bold text-slate-900">🎁 Menu</span>
-        <button type="button" onclick="closeDrawer()" aria-label="Close menu" class="border-2 border-slate-900 hover:bg-[#ffe66d] rounded-xl w-9 h-9 font-extrabold text-sm cursor-pointer">✕</button>
+        <button type="button" onclick="closeDrawer()" aria-label="Close menu" class="border-2 border-slate-900 hover:bg-[#ffe66d] rounded-xl w-9 h-9 font-extrabold text-sm">✕</button>
       </div>
       <nav class="space-y-2.5 text-sm font-extrabold">
-        <button type="button" onclick="goTo('#setup-card')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition cursor-pointer"><span>Create Draw</span><span>›</span></button>
-        <button type="button" onclick="goTo('#participants-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition cursor-pointer"><span>Friends &amp; Wishlists</span><span>›</span></button>
-        <button type="button" onclick="goTo('#blocked-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition cursor-pointer"><span>Exclusions</span><span>›</span></button>
-        <button type="button" onclick="goTo('#results-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition cursor-pointer"><span>Folded Envelopes</span><span>›</span></button>
-        <button type="button" onclick="goTo('#how-it-works')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition cursor-pointer"><span>How It Works</span><span>›</span></button>
-        <button type="button" onclick="loadSample(); closeDrawer(); goTo('#setup-card');" class="w-full flex items-center justify-between bg-[#ffe66d] hover:bg-[#fde047] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition cursor-pointer"><span>Load Sample Friends</span><span>›</span></button>
+        <button type="button" onclick="goTo('#setup-card')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Create Draw</span><span>›</span></button>
+        <button type="button" onclick="goTo('#participants-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Friends &amp; Wishlists</span><span>›</span></button>
+        <button type="button" onclick="goTo('#blocked-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Exclusions</span><span>›</span></button>
+        <button type="button" onclick="goTo('#results-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Folded Envelopes</span><span>›</span></button>
+        <button type="button" onclick="goTo('#how-it-works')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>How It Works</span><span>›</span></button>
+        <button type="button" onclick="loadSample(); closeDrawer(); goTo('#setup-card');" class="w-full flex items-center justify-between bg-[#ffe66d] hover:bg-[#fde047] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Load Sample Friends</span><span>›</span></button>
       </nav>
     </div>
     <p class="text-xs text-slate-500 font-medium pt-6">Winter Hacks Edition</p>
   </aside>
 
-  <!-- Main Content -->
   <div id="top" class="max-w-3xl mx-auto w-full">
     <header class="text-center mb-6 sm:mb-8 px-1">
       <div class="inline-flex items-center gap-2 bg-[#ffe66d] border-2 border-slate-900 rounded-full px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-extrabold tracking-wide shadow-[3px_3px_0px_#0f172a] mb-3">❄️ WINTER HACKS EDITION</div>
@@ -107,18 +104,18 @@
       <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 mb-6">
         <div class="w-full sm:w-auto">
           <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
-          <input id="budget" type="number" min="1" value="500" class="jelly-input px-3.5 py-2 w-full sm:w-32 text-sm font-bold" />
+          <input id="budget" type="number" value="500" class="jelly-input px-3.5 py-2 w-full sm:w-32 text-sm font-bold" />
         </div>
         <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
-          <button type="button" onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto cursor-pointer">Load Sample Friends</button>
-          <button type="button" onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto cursor-pointer">🎁 Run Secret Santa Draw</button>
+          <button type="button" onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto">Load Sample Friends</button>
+          <button type="button" onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto">🎁 Run Secret Santa Draw</button>
         </div>
       </div>
 
       <div id="participants-section" class="mb-5">
         <div class="flex items-center justify-between gap-2 mb-2">
           <h2 class="text-sm font-extrabold text-slate-900">1. Who's playing?</h2>
-          <button type="button" onclick="addParticipantRow()" class="text-xs font-bold text-[#0284c7] hover:underline shrink-0 cursor-pointer">+ Add friend</button>
+          <button type="button" onclick="addParticipantRow()" class="text-xs font-bold text-[#0284c7] hover:underline shrink-0">+ Add friend</button>
         </div>
         <div id="participants-list" class="space-y-2.5"></div>
       </div>
@@ -140,7 +137,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2 bg-[#fff1f2] border-2 border-slate-900 rounded-2xl p-1.5 w-full sm:w-auto">
           <select id="dropout-select" class="bg-transparent text-xs font-bold px-2 py-1.5 outline-none flex-1 sm:flex-initial min-w-0"></select>
-          <button type="button" onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl shrink-0 cursor-pointer">Dropped out?</button>
+          <button type="button" onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">Dropped out?</button>
         </div>
       </div>
       <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
@@ -162,16 +159,12 @@
       document.getElementById("nav-drawer").classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
     }
-
     function closeDrawer() {
       document.getElementById("drawer-backdrop").classList.add("hidden");
       document.getElementById("nav-drawer").classList.add("hidden");
       document.body.classList.remove("overflow-hidden");
     }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrawer();
-    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
     function goTo(selector) {
       closeDrawer();
@@ -185,35 +178,25 @@
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function escapeHtml(val) {
-      return String(val)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
     function addParticipantRow(name = "", city = "", vibe = "cozy", wishlist = "") {
-      const list = document.getElementById("participants-list");
       const div = document.createElement("div");
       div.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 participant-row";
-      div.innerHTML =
-        '<input placeholder="Name" value="' + escapeHtml(name) + '" class="p-name jelly-input px-3 py-2 text-sm font-semibold w-full" />' +
-        '<input placeholder="City" value="' + escapeHtml(city) + '" class="p-city jelly-input px-3 py-2 text-sm font-medium w-full" />' +
-        '<select class="p-vibe jelly-input px-3 py-2 text-sm font-semibold w-full">' +
-          '<option value="cozy"' + (vibe === "cozy" ? " selected" : "") + '>Cozy vibe</option>' +
-          '<option value="tech"' + (vibe === "tech" ? " selected" : "") + '>Tech vibe</option>' +
-          '<option value="foodie"' + (vibe === "foodie" ? " selected" : "") + '>Foodie vibe</option>' +
-          '<option value="creative"' + (vibe === "creative" ? " selected" : "") + '>Creative vibe</option>' +
-        '</select>' +
-        '<input placeholder="Wishlist hint" value="' + escapeHtml(wishlist) + '" class="p-wish jelly-input px-3 py-2 text-sm font-medium w-full" />';
-      list.appendChild(div);
+      div.innerHTML = `
+        <input placeholder="Name" value="${name}" class="p-name jelly-input px-3 py-2 text-sm font-semibold w-full" />
+        <input placeholder="City" value="${city}" class="p-city jelly-input px-3 py-2 text-sm font-medium w-full" />
+        <select class="p-vibe jelly-input px-3 py-2 text-sm font-semibold w-full">
+          <option value="cozy" ${vibe==="cozy"?"selected":""}>Cozy vibe</option>
+          <option value="tech" ${vibe==="tech"?"selected":""}>Tech vibe</option>
+          <option value="foodie" ${vibe==="foodie"?"selected":""}>Foodie vibe</option>
+          <option value="creative" ${vibe==="creative"?"selected":""}>Creative vibe</option>
+        </select>
+        <input placeholder="Wishlist hint" value="${wishlist}" class="p-wish jelly-input px-3 py-2 text-sm font-medium w-full" />
+      `;
+      document.getElementById("participants-list").appendChild(div);
     }
 
     function loadSample() {
-      const list = document.getElementById("participants-list");
-      list.innerHTML = "";
+      document.getElementById("participants-list").innerHTML = "";
       addParticipantRow("Riya", "Chennai", "cozy", "Scented candle");
       addParticipantRow("Arjun", "Bengaluru", "tech", "Cable organizer");
       addParticipantRow("Neha", "Delhi", "foodie", "Hot chocolate box");
@@ -227,11 +210,11 @@
       const rows = document.querySelectorAll(".participant-row");
       const participants = [];
       participantMeta = {};
-      rows.forEach(function (r) {
+      rows.forEach(r => {
         const name = r.querySelector(".p-name").value.trim();
         if (name) {
           const item = {
-            name: name,
+            name,
             city: r.querySelector(".p-city").value.trim() || "Online",
             vibe: r.querySelector(".p-vibe").value,
             wishlist: r.querySelector(".p-wish").value.trim() || "Surprise me!"
@@ -242,12 +225,12 @@
       });
       const blockedPairs = document.getElementById("blocked-pairs").value
         .split("\n")
-        .map(function (line) { return line.split(",").map(function (s) { return s.trim(); }); })
-        .filter(function (pair) { return pair.length === 2 && pair[0] && pair[1]; });
-      return { participants: participants, blockedPairs: blockedPairs };
+        .map(line => line.split(",").map(s => s.trim()))
+        .filter(pair => pair.length === 2 && pair[0] && pair[1]);
+      return { participants, blockedPairs };
     }
 
-    function showStatus(msg, type) {
+    function showStatus(msg, type = "info") {
       const box = document.getElementById("status-box");
       box.className = "mb-5 sm:mb-6 p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-xs sm:text-sm shadow-[4px_4px_0px_#0f172a] break-words";
       if (type === "success") box.classList.add("bg-[#2ec4b6]", "text-slate-900");
@@ -257,44 +240,19 @@
     }
 
     function localDraw(participants, blockedPairs) {
-      const names = participants.map(function (p) { return p.name; });
-      const blocked = new Set();
-      blockedPairs.forEach(function (pair) {
-        const a = pair[0].toLowerCase();
-        const b = pair[1].toLowerCase();
-        blocked.add(a + "|" + b);
-        blocked.add(b + "|" + a);
-      });
-      const ideas = {
-        cozy: "Fleece throw blanket",
-        tech: "Braided fast cable",
-        foodie: "Artisanal cocoa mix",
-        creative: "Dot-grid journal"
-      };
+      const names = participants.map(p => p.name);
+      const blocked = new Set(blockedPairs.flatMap(([a, b]) => [`${a.toLowerCase()}|${b.toLowerCase()}`, `${b.toLowerCase()}|${a.toLowerCase()}`]));
+      const ideas = { cozy: "Fleece throw blanket", tech: "Braided fast cable", foodie: "Artisanal cocoa mix", creative: "Dot-grid journal" };
       for (let i = 0; i < 500; i++) {
-        const rec = names.slice().sort(function () { return Math.random() - 0.5; });
-        let ok = true;
-        for (let idx = 0; idx < names.length; idx++) {
-          const g = names[idx];
-          const r = rec[idx];
-          if (g === r || blocked.has(g.toLowerCase() + "|" + r.toLowerCase())) {
-            ok = false;
-            break;
-          }
-        }
-        if (ok) {
-          return names.map(function (g, idx) {
-            const r = rec[idx];
-            const meta = participantMeta[r] || {};
-            return {
-              giver: g,
-              receiver: r,
-              city: meta.city || "Online",
-              wishlist: meta.wishlist || "Surprise me!",
-              vibe: meta.vibe || "cozy",
-              giftIdea: ideas[meta.vibe] || "Winter mug"
-            };
-          });
+        const rec = [...names].sort(() => Math.random() - 0.5);
+        if (names.every((g, idx) => g !== rec[idx] && !blocked.has(`${g.toLowerCase()}|${rec[idx].toLowerCase()}`))) {
+          return names.map((g, idx) => ({
+            giver: g,
+            receiver: rec[idx],
+            city: participantMeta[rec[idx]].city,
+            wishlist: participantMeta[rec[idx]].wishlist,
+            giftIdea: ideas[participantMeta[rec[idx]].vibe] || "Winter mug"
+          }));
         }
       }
       return null;
@@ -307,62 +265,43 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     }
 
     function normalizeAssignments(data) {
       const list = Array.isArray(data) ? data : (data.assignments || data.matches || data.results || []);
       if (!Array.isArray(list) || !list.length) return null;
-      const ideas = {
-        cozy: "Fleece throw blanket",
-        tech: "Braided fast cable",
-        foodie: "Artisanal cocoa mix",
-        creative: "Dot-grid journal"
-      };
-      return list.map(function (item) {
+      const ideas = { cozy: "Fleece throw blanket", tech: "Braided fast cable", foodie: "Artisanal cocoa mix", creative: "Dot-grid journal" };
+      return list.map(item => {
         const receiver = item.receiver || item.to || item.recipient;
         const meta = participantMeta[receiver] || {};
         return {
           giver: item.giver || item.from,
-          receiver: receiver,
+          receiver,
           city: item.city || meta.city || "Online",
           wishlist: item.wishlist || meta.wishlist || "Surprise me!",
-          vibe: item.vibe || meta.vibe || "cozy",
           giftIdea: item.giftIdea || item.gift_idea || ideas[meta.vibe] || "Winter mug"
         };
       });
     }
 
     async function runDraw() {
-      const dataIn = getFormData();
-      if (dataIn.participants.length < 3) {
-        showStatus("Add at least 3 friends to start the draw!", "error");
-        return;
-      }
+      const { participants, blockedPairs } = getFormData();
+      if (participants.length < 3) return showStatus("Add at least 3 friends to start the draw!", "error");
       const budget = Number(document.getElementById("budget").value) || 500;
       showStatus("Drawing matches...", "info");
       try {
-        const data = await callLambda({
-          action: "draw",
-          budget: budget,
-          blockedPairs: dataIn.blockedPairs,
-          participants: dataIn.participants
-        });
+        const data = await callLambda({ action: "draw", budget, blockedPairs, participants });
         const normalized = normalizeAssignments(data);
         if (normalized) {
           currentResults = normalized;
-          renderResults("Draw complete via AWS Lambda! All exclusions were respected.");
+          renderResults("Draw complete! All exclusions were respected.");
           return;
         }
-      } catch (err) {
-        // Fallback keeps app working if Function URL returns 403/CORS error
-      }
-      const local = localDraw(dataIn.participants, dataIn.blockedPairs);
-      if (!local) {
-        showStatus("Too many exclusions — no valid match possible.", "error");
-        return;
-      }
+      } catch (err) {}
+      const local = localDraw(participants, blockedPairs);
+      if (!local) return showStatus("Too many exclusions — no valid match possible.", "error");
       currentResults = local;
       renderResults("Draw complete (local fallback)! All exclusions were respected.");
     }
@@ -375,13 +314,35 @@
       section.classList.remove("hidden");
       grid.innerHTML = "";
       select.innerHTML = "";
-      const budget = escapeHtml(document.getElementById("budget").value || "500");
-
-      currentResults.forEach(function (item) {
+      const budget = document.getElementById("budget").value;
+      currentResults.forEach(item => {
         const opt = document.createElement("option");
         opt.value = item.giver;
-        opt.textContent = item.giver + " cancels";
+        opt.textContent = `${item.giver} cancels`;
         select.appendChild(opt);
-
         const card = document.createElement("div");
-        
+        card.className = "envelope-card p-4 cursor-pointer min-w-0";
+        card.onclick = () => {
+          card.querySelector(".secret-body").classList.toggle("hidden");
+          card.querySelector(".tap-hint").classList.toggle("hidden");
+        };
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-base sm:text-lg font-bold text-slate-900 truncate">${item.giver}'s Envelope</span>
+            <span class="bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0">₹${budget}</span>
+          </div>
+          <div class="tap-hint mt-2 inline-block bg-white border-2 border-dashed border-slate-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600">Tap to peek privately 👀</div>
+          <div class="secret-body hidden mt-3 pt-3 border-t-2 border-dashed border-slate-300 text-xs space-y-1.5 break-words">
+            <div><span class="font-bold text-slate-500">You are buying for:</span> <span class="text-sm font-extrabold text-[#ff4d6d]">${item.receiver}</span> (${item.city})</div>
+            <div><span class="font-bold text-slate-500">Wishlist:</span> ${item.wishlist}</div>
+            <div class="bg-[#ffe66d] border-2 border-slate-900 rounded-xl px-2.5 py-1.5 font-bold">Gift idea: ${item.giftIdea}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleDropout() {
+      const droppedName = document.getElementById("dropout-select").value;
+      if (!droppedName || currentResults.length <= 3) return showStatus("Need at least 4 participants to drop one.", "error");
+      const idx = currentResults.findIndex(r => r.
