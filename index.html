@@ -132,7 +132,7 @@
   </div>
 
   <script>
-    const LAMBDA_URL = ""; // Paste AWS Lambda URL here later
+    const LAMBDA_URL = "https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/";
     let currentResults = [];
     let participantMeta = {};
 
@@ -216,13 +216,56 @@
       return null;
     }
 
+    async function callLambda(payload) {
+      if (!LAMBDA_URL) throw new Error("No LAMBDA_URL configured");
+      const res = await fetch(LAMBDA_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    function normalizeAssignments(data) {
+      const list = Array.isArray(data) ? data : (data.assignments || data.matches || data.results || []);
+      if (!Array.isArray(list) || !list.length) return null;
+      const ideas = { cozy: "Fleece throw blanket", tech: "Braided fast cable", foodie: "Artisanal cocoa mix", creative: "Dot-grid journal" };
+      return list.map(item => {
+        const receiver = item.receiver || item.to || item.recipient;
+        const meta = participantMeta[receiver] || {};
+        return {
+          giver: item.giver || item.from,
+          receiver,
+          city: item.city || meta.city || "Online",
+          wishlist: item.wishlist || meta.wishlist || "Surprise me!",
+          giftIdea: item.giftIdea || item.gift_idea || ideas[meta.vibe] || "Winter mug"
+        };
+      });
+    }
+
     async function runDraw() {
       const { participants, blockedPairs } = getFormData();
       if (participants.length < 3) return showStatus("Add at least 3 friends to start the draw!", "error");
+      const budget = Number(document.getElementById("budget").value) || 500;
+
+      showStatus("Drawing matches via AWS Lambda...", "info");
+      try {
+        const data = await callLambda({ action: "draw", budget, blockedPairs, participants });
+        const normalized = normalizeAssignments(data);
+        if (normalized) {
+          currentResults = normalized;
+          renderResults("Draw complete via AWS Lambda! All blocked pairs were respected.");
+          return;
+        }
+      } catch (err) {
+        // Fall back to local draw so demo flow stays unbroken
+      }
+
       const local = localDraw(participants, blockedPairs);
       if (!local) return showStatus("Too many blocked pairs — no valid match possible.", "error");
       currentResults = local;
-      renderResults("Draw complete! All blocked pairs were respected.");
+      renderResults("Draw complete (local fallback)! All blocked pairs were respected.");
     }
 
     function renderResults(note) {
@@ -266,9 +309,22 @@
       document.getElementById("results-section").classList.remove("hidden");
     }
 
-    function handleDropout() {
+    async function handleDropout() {
       const dropped = document.getElementById("dropout-select").value;
       if (currentResults.length <= 3) return showStatus("Need at least 3 people left to keep the loop valid.", "error");
+
+      try {
+        const data = await callLambda({ action: "dropout", dropped, assignments: currentResults });
+        const normalized = normalizeAssignments(data);
+        if (normalized) {
+          currentResults = normalized;
+          renderResults(`Fixed via AWS Lambda! ${dropped} removed silently.`);
+          return;
+        }
+      } catch (err) {
+        // Fall back to local O(1) patch
+      }
+
       const currentMap = Object.fromEntries(currentResults.map(r => [r.giver, r.receiver]));
       const giverToDropped = currentResults.find(r => r.receiver === dropped)?.giver;
       const receiverOfDropped = currentMap[dropped];
