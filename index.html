@@ -1,401 +1,334 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Secret Santa, Sorted</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --ink: #0f172a;
-      --sky: #e0f2fe;
-      --berry: #ff4d6d;
-      --mint: #2ec4b6;
-      --butter: #ffe66d;
-    }
-    html, body { max-width: 100%; overflow-x: hidden; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--sky);
-      background-image: radial-gradient(#bae6fd 2px, transparent 2px);
-      background-size: 26px 26px;
-      color: var(--ink);
-    }
-    .font-display { font-family: 'Fredoka', sans-serif; }
-    .jelly-card {
-      background: #ffffff;
-      border: 2.5px solid var(--ink);
-      border-radius: 24px;
-      box-shadow: 4px 4px 0px #1e293b;
-    }
-    @media (min-width: 640px) { .jelly-card { box-shadow: 6px 6px 0px #1e293b; } }
-    .jelly-btn {
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: 3px 3px 0px var(--ink);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    @media (min-width: 640px) { .jelly-btn { box-shadow: 4px 4px 0px var(--ink); } }
-    .jelly-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px var(--ink); }
-    .jelly-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
-    .jelly-input {
-      background: #f8fafc;
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      outline: none;
-      min-width: 0;
-    }
-    .jelly-input:focus { background: #ffffff; box-shadow: 3px 3px 0px #7dd3fc; }
-    .envelope-card {
-      background: #f0f9ff;
-      border: 2.5px solid var(--ink);
-      border-radius: 20px;
-      box-shadow: 4px 4px 0px #1e293b;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .envelope-card:hover { transform: translateY(-2px); box-shadow: 6px 6px 0px #1e293b; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Project Gifting | Secret Santa, Sorted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0f172a;--sky:#e0f2fe;--berry:#ff4d6d;--mint:#2ec4b6;--butter:#ffe66d}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);line-height:1.45;background-color:var(--sky);background-image:radial-gradient(#bae6fd 2px,transparent 2px);background-size:26px 26px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto;min-width:0}
+h1,h2,.fd{font-family:'Fredoka',system-ui,sans-serif;margin:0}
+p{margin:0}
+section,main,header{scroll-margin-top:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:8px 8px 8px 14px;box-shadow:4px 4px 0 #1e293b;margin-bottom:16px}
+.brand{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{flex:none;width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;background:#f8fafc;font:inherit;font-size:20px;font-weight:800;cursor:pointer;color:var(--ink)}
+.iconbtn:active{background:var(--butter)}
+.hero{text-align:center;margin-bottom:18px;padding:0 4px}
+.badge-top{display:inline-block;background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.04em;box-shadow:3px 3px 0 var(--ink);margin-bottom:12px}
+h1{font-size:clamp(32px,9vw,52px);line-height:1.05;letter-spacing:-.01em}
+.hero p{margin:10px auto 0;max-width:30em;font-size:clamp(14px,3.8vw,16px);font-weight:600;color:#334155}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 #1e293b;padding:16px;margin-bottom:18px;min-width:0}
+@media(min-width:640px){.card{padding:24px;box-shadow:7px 7px 0 #1e293b}}
+label,.lbl{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#475569;margin-bottom:6px}
+.inp{display:block;width:100%;min-width:0;min-height:46px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#f8fafc;outline:none;appearance:none;-webkit-appearance:none}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:34px}
+.inp:focus{background-color:#fff;box-shadow:3px 3px 0 #7dd3fc}
+textarea.inp{resize:vertical;min-height:80px}
+.btn{font:inherit;font-weight:800;font-size:15px;min-height:46px;padding:10px 18px;border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;background:var(--sky);color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.pink{background:var(--berry);color:#fff}
+.btn.yellow{background:var(--butter)}
+.actions{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+@media(min-width:560px){.actions{flex-direction:row}}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+h2{font-size:20px}
+.link{font:inherit;font-size:14px;font-weight:800;color:#0369a1;background:none;border:0;padding:10px 4px;cursor:pointer;min-height:44px}
+#plist{display:flex;flex-direction:column;gap:12px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;border:2px dashed #94a3b8;border-radius:16px;background:#f8fafc}
+@media(min-width:560px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.namebox{display:flex;gap:8px;min-width:0}
+.rm{flex:none;width:46px;min-height:46px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.rm:active{background:#ffccd5}
+.hr{border-top:2px dashed #cbd5e1;margin:18px 0 0;padding-top:16px}
+.hint{font-size:13px;font-weight:600;color:#64748b;margin-bottom:8px}
+code{background:#f1f5f9;padding:1px 6px;border-radius:6px;font-weight:700}
+.status{display:none;margin-bottom:18px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;font-weight:800;font-size:14px;box-shadow:4px 4px 0 var(--ink);overflow-wrap:anywhere}
+.status.show{display:block}
+.status.info{background:var(--butter)}
+.status.ok{background:var(--mint)}
+.status.err{background:#ffccd5}
+.rhead{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+@media(min-width:640px){.rhead{flex-direction:row;align-items:center;justify-content:space-between}}
+.rhead h2{font-size:26px}
+.rhead small{display:block;font-size:13px;font-weight:600;color:#475569}
+.pill{display:inline-block;margin-top:6px;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:800}
+.pill.aws{background:var(--mint)}
+.pill.loc{background:var(--butter)}
+.drop{display:flex;gap:8px;align-items:center;background:#fff1f2;border:2px solid var(--ink);border-radius:16px;padding:6px}
+.drop select{flex:1;min-width:0;min-height:42px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:var(--ink)}
+.drop .btn{min-height:42px;padding:8px 12px;font-size:14px;flex:none}
+#grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:560px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.env{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:#f0f9ff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 #1e293b;padding:16px;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.env:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1e293b}
+.env.open{background:#fff}
+.etop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.etitle{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:18px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ebadge{flex:none;background:var(--butter);border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:800;padding:2px 10px}
+.ehint{display:block;margin-top:12px;font-size:13px;font-weight:800;color:#64748b}
+.ebody{display:block;margin-top:12px;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.ebody span{display:block;margin-top:4px}
+.how p{font-size:14px;font-weight:500;color:#334155}
+.foot{text-align:center;font-size:12px;font-weight:700;color:#475569}
+.backdrop{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,90vw);background:#fff;border-left:2.5px solid var(--ink);z-index:50;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+body.menu .backdrop{opacity:1;pointer-events:auto}
+body.menu .drawer{transform:none;visibility:visible}
+.dh{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:2px solid #e2e8f0;margin-bottom:4px}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;text-align:left;font:inherit;font-size:15px;font-weight:800;color:var(--ink);background:#f1f5f9;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;cursor:pointer}
+.nav:active{background:var(--sky)}
+.nav.y{background:var(--butter)}
+</style>
 </head>
-<body class="min-h-screen px-3 sm:px-4 py-5 sm:py-8 md:py-10">
-  <div class="max-w-3xl mx-auto mb-5 sm:mb-6 w-full">
-    <div class="flex items-center justify-between gap-2 bg-white border-[2.5px] border-slate-900 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 shadow-[4px_4px_0px_#1e293b]">
-      <a href="#top" class="flex items-center gap-2 font-display text-base sm:text-lg font-bold text-slate-900 min-w-0 truncate">
-        <span class="shrink-0">🎁</span>
-        <span class="truncate">Secret Santa, Sorted</span>
-      </a>
-      <button type="button" onclick="openDrawer()" aria-label="Open menu" class="shrink-0 border-2 border-slate-900 bg-[#f8fafc] hover:bg-[#ffe66d] transition rounded-xl w-10 h-10 flex flex-col items-center justify-center gap-1.5 shadow-[2px_2px_0px_#0f172a]">
-        <span class="w-5 h-0.5 bg-slate-900 rounded"></span>
-        <span class="w-5 h-0.5 bg-slate-900 rounded"></span>
-        <span class="w-5 h-0.5 bg-slate-900 rounded"></span>
-      </button>
-    </div>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="#top">Project Gifting</a>
+    <button type="button" class="iconbtn" data-act="menu" aria-label="Open menu">&#9776;</button>
   </div>
 
-  <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-slate-900/50 z-40"></div>
-  <aside id="nav-drawer" class="hidden fixed top-0 right-0 h-dvh w-80 max-w-[90vw] bg-white border-l-[2.5px] border-slate-900 z-50 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto">
-    <div>
-      <div class="flex items-center justify-between pb-4 mb-4 border-b-2 border-slate-200">
-        <span class="font-display text-xl font-bold text-slate-900">🎁 Menu</span>
-        <button type="button" onclick="closeDrawer()" aria-label="Close menu" class="border-2 border-slate-900 hover:bg-[#ffe66d] rounded-xl w-9 h-9 font-extrabold text-sm">✕</button>
-      </div>
-      <nav class="space-y-2.5 text-sm font-extrabold">
-        <button type="button" onclick="goTo('#setup-card')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Create Draw</span><span>›</span></button>
-        <button type="button" onclick="goTo('#participants-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Friends &amp; Wishlists</span><span>›</span></button>
-        <button type="button" onclick="goTo('#blocked-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Exclusions</span><span>›</span></button>
-        <button type="button" onclick="goTo('#results-section')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Folded Envelopes</span><span>›</span></button>
-        <button type="button" onclick="goTo('#how-it-works')" class="w-full flex items-center justify-between bg-[#f1f5f9] hover:bg-[#e0f2fe] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>How It Works</span><span>›</span></button>
-        <button type="button" onclick="loadSample(); closeDrawer(); goTo('#setup-card');" class="w-full flex items-center justify-between bg-[#ffe66d] hover:bg-[#fde047] border-2 border-slate-900 rounded-2xl px-4 py-3 text-left transition"><span>Load Sample Friends</span><span>›</span></button>
-      </nav>
-    </div>
-    <p class="text-xs text-slate-500 font-medium pt-6">Winter Hacks Edition · The Argonauts</p>
+  <div class="backdrop" data-act="close"></div>
+  <aside class="drawer" aria-label="Menu">
+    <div class="dh"><span class="fd" style="font-size:20px;font-weight:700">Menu</span><button type="button" class="iconbtn" data-act="close" aria-label="Close menu" style="width:40px;height:40px;font-size:16px">&#10005;</button></div>
+    <button type="button" class="nav" data-act="go" data-go="#setup">Create Draw <span>&rsaquo;</span></button>
+    <button type="button" class="nav" data-act="go" data-go="#people">Friends &amp; Wishlists <span>&rsaquo;</span></button>
+    <button type="button" class="nav" data-act="go" data-go="#blockedbox">Exclusions <span>&rsaquo;</span></button>
+    <button type="button" class="nav" data-act="go" data-go="#results">Envelopes <span>&rsaquo;</span></button>
+    <button type="button" class="nav" data-act="go" data-go="#how">How It Works <span>&rsaquo;</span></button>
+    <button type="button" class="nav y" data-act="sample" data-close="1">Load Sample Friends <span>&rsaquo;</span></button>
+    <p class="hint" style="margin-top:auto">Winter Hacks · Team Argonauts</p>
   </aside>
 
-  <div id="top" class="max-w-3xl mx-auto w-full">
-    <header class="text-center mb-6 sm:mb-8 px-1">
-      <div class="inline-flex items-center gap-2 bg-[#ffe66d] border-2 border-slate-900 rounded-full px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-extrabold tracking-wide shadow-[3px_3px_0px_#0f172a] mb-3">❄️ WINTER HACKS EDITION</div>
-      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Secret Santa, Sorted</h1>
-      <p class="text-slate-700 font-medium text-xs sm:text-sm md:text-base mt-2 max-w-md mx-auto">Fair gift matches across cities, private tap-to-peek envelopes, and clean dropout fixes.</p>
-    </header>
+  <header class="hero" id="top">
+    <span class="badge-top">WINTER HACKS</span>
+    <h1>Project Gifting</h1>
+    <p>Secret Santa, sorted. Fair gift matches for friends in different cities, with private tap-to-peek envelopes.</p>
+  </header>
 
-    <main id="setup-card" class="jelly-card p-4 sm:p-5 md:p-7 mb-5 sm:mb-6">
-      <div class="grid grid-cols-1 sm:grid-cols-1 gap-3 mb-5">
-        <div>
-          <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
-          <input id="budget" type="number" min="1" value="500" class="jelly-input px-3.5 py-2 w-full text-sm font-bold" />
-        </div>
+  <main class="card" id="setup">
+    <label for="budget">Gift budget (&#8377;)</label>
+    <input id="budget" class="inp" type="number" inputmode="numeric" min="1" value="500" />
+
+    <div class="actions">
+      <button type="button" class="btn" data-act="sample">Load Sample Friends</button>
+      <button type="button" class="btn pink" id="drawbtn" data-act="draw">Run Secret Santa Draw</button>
+    </div>
+
+    <div id="people">
+      <div class="sech"><h2>1. Who's playing?</h2><button type="button" class="link" data-act="add">+ Add friend</button></div>
+      <div id="plist"></div>
+    </div>
+
+    <div class="hr" id="blockedbox">
+      <h2 style="margin-bottom:4px">2. Exclusions (optional)</h2>
+      <p class="hint">One pair per line, like <code>Riya, Arjun</code>, so they never draw each other.</p>
+      <textarea id="blocked" class="inp" rows="3" placeholder="Riya, Arjun"></textarea>
+    </div>
+  </main>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <section class="card" id="results" hidden>
+    <div class="rhead">
+      <div>
+        <h2 class="fd">Envelopes</h2>
+        <small>Tap your own envelope to peek.</small>
+        <span id="source" class="pill"></span>
       </div>
-
-      <div class="flex flex-col sm:flex-row gap-2.5 mb-6">
-        <button type="button" onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5 w-full sm:w-auto">Load Sample Friends</button>
-        <button type="button" onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5 w-full sm:w-auto">🎁 Run Secret Santa Draw</button>
+      <div class="drop">
+        <select id="dropsel" aria-label="Who dropped out?"></select>
+        <button type="button" class="btn pink" data-act="dropout">Dropped out?</button>
       </div>
+    </div>
+    <div id="grid"></div>
+  </section>
 
-      <div id="participants-section" class="mb-5">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h2 class="text-sm font-extrabold text-slate-900">1. Who's playing?</h2>
-          <button type="button" onclick="addParticipantRow()" class="text-xs font-bold text-[#0284c7] hover:underline shrink-0">+ Add friend</button>
-        </div>
-        <div id="participants-list" class="space-y-2.5"></div>
-      </div>
+  <section class="card how" id="how">
+    <h2 class="fd" style="margin-bottom:6px">How it works</h2>
+    <p>Add at least 3 friends, list any pairs who should not draw each other, and run the draw. Everyone is placed in one closed gift loop. The draw runs on an AWS Lambda function written in Python, called through a Lambda Function URL. If it can't be reached, a built-in solver in this page takes over so the app still works.</p>
+  </section>
 
-      <div id="blocked-section" class="pt-4 border-t-2 border-dashed border-slate-300">
-        <label for="blocked-pairs" class="block text-sm font-extrabold text-slate-900 mb-1">2. Exclusions (optional)</label>
-        <p class="text-xs text-slate-500 font-medium mb-2">One pair per line like <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">Riya, Arjun</code> so they never draw each other.</p>
-        <textarea id="blocked-pairs" rows="2" placeholder="Riya, Arjun" class="jelly-input w-full px-3.5 py-2 text-sm font-medium"></textarea>
-      </div>
-    </main>
+  <p class="foot">Built for Winter Hacks by WeMakeDevs and AWS Builder Center · Team Argonauts</p>
+</div>
 
-    <div id="status-box" class="hidden mb-5 sm:mb-6 p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-xs sm:text-sm shadow-[4px_4px_0px_#0f172a] break-words"></div>
+<script>
+(function () {
+  "use strict";
+  var API_URL = "https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/";
+  var IDEAS = { cozy: "Fleece throw blanket", tech: "Braided fast cable", foodie: "Artisanal cocoa mix", creative: "Dot-grid journal" };
+  var VIBES = [["cozy", "Cozy vibe"], ["tech", "Tech vibe"], ["foodie", "Foodie vibe"], ["creative", "Creative vibe"]];
+  var results = [], meta = {}, busy = false, lastSource = "local";
+  function $(id) { return document.getElementById(id); }
 
-    <section id="results-section" class="hidden jelly-card p-4 sm:p-5 md:p-7 mb-5 sm:mb-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="min-w-0">
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Folded Envelopes</h2>
-          <p class="text-xs text-slate-600 font-medium">Tap your own envelope to peek privately.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 bg-[#fff1f2] border-2 border-slate-900 rounded-2xl p-1.5 w-full sm:w-auto">
-          <select id="dropout-select" class="bg-transparent text-xs font-bold px-2 py-1.5 outline-none flex-1 sm:flex-initial min-w-0"></select>
-          <button type="button" onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">Dropped out?</button>
-        </div>
-      </div>
-      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
-    </section>
-
-    <section id="how-it-works" class="jelly-card p-4 sm:p-5 md:p-6">
-      <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-2">How It Works</h2>
-      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Add at least 3 players, set exclusions if needed, and run the draw to form one closed gift loop. The matching runs on an AWS Lambda function (Python) behind a Function URL. If it can't be reached, the app falls back to a local solver so the demo still works.</p>
-    </section>
-  </div>
-
-  <script>
-    const API_URL = "https://jdzpwnrgptnqyv2cyhpe5xsy610xkgzt.lambda-url.ap-southeast-2.on.aws/";
-    const IDEAS = {
-      cozy: "Fleece throw blanket",
-      tech: "Braided fast cable",
-      foodie: "Artisanal cocoa mix",
-      creative: "Dot-grid journal"
-    };
-
-    let currentResults = [];
-    let participantMeta = {};
-
-    function openDrawer() {
-      document.getElementById("drawer-backdrop").classList.remove("hidden");
-      document.getElementById("nav-drawer").classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
+  /*DRAW_START*/
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
     }
-
-    function closeDrawer() {
-      document.getElementById("drawer-backdrop").classList.add("hidden");
-      document.getElementById("nav-drawer").classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
+    return a;
+  }
+  // Builds one closed loop (giver -> receiver) that avoids blocked pairs.
+  function localDraw(names, blockedSet) {
+    var n = names.length, idx = [], i;
+    for (i = 0; i < n; i++) idx.push(i);
+    function ok(a, b) {
+      return a !== b && !blockedSet[names[a].toLowerCase() + "|" + names[b].toLowerCase()];
     }
+    var start = Math.floor(Math.random() * n), path = [start], used = [], steps = 0;
+    for (i = 0; i < n; i++) used.push(false);
+    used[start] = true;
+    function dfs() {
+      if (++steps > 200000) return false;
+      if (path.length === n) return ok(path[n - 1], start);
+      var last = path[path.length - 1];
+      var cands = shuffle(idx.filter(function (j) { return !used[j] && ok(last, j); }));
+      for (var k = 0; k < cands.length; k++) {
+        used[cands[k]] = true; path.push(cands[k]);
+        if (dfs()) return true;
+        path.pop(); used[cands[k]] = false;
+      }
+      return false;
+    }
+    if (!dfs()) return null;
+    return path.map(function (g, k) { return [names[g], names[path[(k + 1) % n]]]; });
+  }
+  // Checks an API answer: everyone gives once, receives once, nobody draws self or a blocked pair.
+  function validate(list, names, blockedSet) {
+    if (!list || list.length !== names.length) return false;
+    var lower = names.map(function (x) { return x.toLowerCase(); }), g = {}, r = {};
+    for (var i = 0; i < list.length; i++) {
+      var a = String(list[i].giver).toLowerCase(), b = String(list[i].receiver).toLowerCase();
+      if (lower.indexOf(a) < 0 || lower.indexOf(b) < 0 || a === b || blockedSet[a + "|" + b]) return false;
+      g[a] = 1; r[b] = 1;
+    }
+    return Object.keys(g).length === names.length && Object.keys(r).length === names.length;
+  }
+  /*DRAW_END*/
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDrawer();
+  function status(msg, type) {
+    var b = $("status");
+    b.className = "status show " + (type || "info");
+    b.textContent = msg;
+  }
+
+  function toggleMenu(open) { document.body.classList.toggle("menu", !!open); }
+  function goTo(sel) {
+    toggleMenu(false);
+    var el = document.querySelector(sel);
+    if (!el) return;
+    if (sel === "#results" && el.hidden) {
+      status("Run a draw first to get your envelopes.", "info");
+      $("setup").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function addRow(name, city, vibe, wish) {
+    var row = document.createElement("div");
+    row.className = "prow";
+    var nb = document.createElement("div"); nb.className = "namebox";
+    var n = document.createElement("input"); n.className = "inp p-name"; n.placeholder = "Name"; n.value = name || ""; n.setAttribute("aria-label", "Name"); n.autocomplete = "off";
+    var x = document.createElement("button"); x.type = "button"; x.className = "rm"; x.setAttribute("data-act", "remove"); x.setAttribute("aria-label", "Remove friend"); x.innerHTML = "&#10005;";
+    nb.appendChild(n); nb.appendChild(x);
+    var c = document.createElement("input"); c.className = "inp p-city"; c.placeholder = "City"; c.value = city || ""; c.setAttribute("aria-label", "City"); c.autocomplete = "off";
+    var v = document.createElement("select"); v.className = "inp p-vibe"; v.setAttribute("aria-label", "Gift vibe");
+    VIBES.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if (o[0] === vibe) op.selected = true; v.appendChild(op); });
+    var w = document.createElement("input"); w.className = "inp p-wish"; w.placeholder = "Wishlist hint"; w.value = wish || ""; w.setAttribute("aria-label", "Wishlist hint"); w.autocomplete = "off";
+    row.appendChild(nb); row.appendChild(c); row.appendChild(v); row.appendChild(w);
+    $("plist").appendChild(row);
+  }
+  function removeRow(btn) {
+    var row = btn.closest(".prow");
+    if (row) row.remove();
+    if (!document.querySelector(".prow")) addRow();
+  }
+  function loadSample() {
+    $("plist").innerHTML = "";
+    addRow("Riya", "Chennai", "cozy", "Scented candle");
+    addRow("Arjun", "Bengaluru", "tech", "Cable organizer");
+    addRow("Neha", "Delhi", "foodie", "Hot chocolate box");
+    addRow("Kabir", "Mumbai", "creative", "Sketchbook");
+    addRow("Meera", "Kochi", "cozy", "Ceramic mug");
+    $("blocked").value = "Riya, Arjun";
+    status("Sample friends loaded with 1 exclusion: Riya and Arjun.", "info");
+  }
+
+  function readForm() {
+    var people = [], seen = {}, dup = null;
+    meta = {};
+    document.querySelectorAll(".prow").forEach(function (r) {
+      var name = r.querySelector(".p-name").value.trim();
+      if (!name) return;
+      var key = name.toLowerCase();
+      if (seen[key]) { dup = dup || name; return; }
+      seen[key] = 1;
+      var p = {
+        name: name,
+        city: r.querySelector(".p-city").value.trim() || "Online",
+        vibe: r.querySelector(".p-vibe").value,
+        wishlist: r.querySelector(".p-wish").value.trim() || "Surprise me!"
+      };
+      people.push(p); meta[key] = p;
     });
+    var blocked = [], set = {};
+    $("blocked").value.split("\n").forEach(function (line) {
+      var parts = line.split(",").map(function (s) { return s.trim(); });
+      if (parts.length !== 2 || !parts[0] || !parts[1]) return;
+      var a = parts[0].toLowerCase(), b = parts[1].toLowerCase();
+      if (a === b || !meta[a] || !meta[b]) return;
+      blocked.push([meta[a].name, meta[b].name]);
+      set[a + "|" + b] = 1; set[b + "|" + a] = 1;
+    });
+    return { people: people, blocked: blocked, set: set, dup: dup };
+  }
+  function getBudget() { var b = parseInt($("budget").value, 10); return b > 0 ? b : 500; }
 
-    function goTo(selector) {
-      closeDrawer();
-      const el = document.querySelector(selector);
-      if (!el) return;
-      if (selector === "#results-section" && el.classList.contains("hidden")) {
-        showStatus("Run a draw first to generate envelopes.", "info");
-        document.getElementById("setup-card").scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+  function buildItem(giver, receiver) {
+    var m = meta[receiver.toLowerCase()] || {};
+    return { giver: giver, receiver: receiver, city: m.city || "Online", wishlist: m.wishlist || "Surprise me!", giftIdea: IDEAS[m.vibe] || "Winter mug" };
+  }
+  function canon(n) { var p = meta[String(n || "").trim().toLowerCase()]; return p ? p.name : null; }
+  function normalize(data) {
+    var list = Array.isArray(data) ? data : (data && (data.assignments || data.matches || data.results));
+    if (!Array.isArray(list) || !list.length) return null;
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i] || {};
+      var g = canon(it.giver || it.from), r = canon(it.receiver || it.to || it.recipient);
+      if (!g || !r) return null;
+      var item = buildItem(g, r), idea = it.giftIdea || it.gift_idea;
+      if (idea) item.giftIdea = String(idea);
+      out.push(item);
     }
+    return out;
+  }
 
-    function addParticipantRow(name = "", city = "", vibe = "cozy", wishlist = "") {
-      const row = document.createElement("div");
-      row.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 participant-row";
+  function callApi(payload) {
+    var ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    return fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }, function (err) { clearTimeout(timer); throw err; });
+  }
 
-      const nameInput = document.createElement("input");
-      nameInput.placeholder = "Name";
-      nameInput.value = name;
-      nameInput.className = "p-name jelly-input px-3 py-2 text-sm font-semibold w-full";
-
-      const cityInput = document.createElement("input");
-      cityInput.placeholder = "City";
-      cityInput.value = city;
-      cityInput.className = "p-city jelly-input px-3 py-2 text-sm font-medium w-full";
-
-      const vibeSelect = document.createElement("select");
-      vibeSelect.className = "p-vibe jelly-input px-3 py-2 text-sm font-semibold w-full";
-      [
-        ["cozy", "Cozy vibe"],
-        ["tech", "Tech vibe"],
-        ["foodie", "Foodie vibe"],
-        ["creative", "Creative vibe"]
-      ].forEach(([val, label]) => {
-        const opt = document.createElement("option");
-        opt.value = val;
-        opt.textContent = label;
-        if (val === vibe) opt.selected = true;
-        vibeSelect.appendChild(opt);
-      });
-
-      const wishInput = document.createElement("input");
-      wishInput.placeholder = "Wishlist hint";
-      wishInput.value = wishlist;
-      wishInput.className = "p-wish jelly-input px-3 py-2 text-sm font-medium w-full";
-
-      row.append(nameInput, cityInput, vibeSelect, wishInput);
-      document.getElementById("participants-list").appendChild(row);
-    }
-
-    function loadSample() {
-      document.getElementById("participants-list").innerHTML = "";
-      addParticipantRow("Riya", "Chennai", "cozy", "Scented candle");
-      addParticipantRow("Arjun", "Bengaluru", "tech", "Cable organizer");
-      addParticipantRow("Neha", "Delhi", "foodie", "Hot chocolate box");
-      addParticipantRow("Kabir", "Mumbai", "creative", "Sketchbook");
-      addParticipantRow("Meera", "Kochi", "cozy", "Ceramic mug");
-      document.getElementById("blocked-pairs").value = "Riya, Arjun";
-      showStatus("Sample friends loaded with 1 exclusion: Riya and Arjun.", "info");
-    }
-
-    function getFormData() {
-      const rows = document.querySelectorAll(".participant-row");
-      const participants = [];
-      participantMeta = {};
-      rows.forEach((r) => {
-        const name = r.querySelector(".p-name").value.trim();
-        if (!name) return;
-        const item = {
-          name,
-          city: r.querySelector(".p-city").value.trim() || "Online",
-          vibe: r.querySelector(".p-vibe").value,
-          wishlist: r.querySelector(".p-wish").value.trim() || "Surprise me!"
-        };
-        participants.push(item);
-        participantMeta[name] = item;
-      });
-      const blockedPairs = document.getElementById("blocked-pairs").value
-        .split("\n")
-        .map((line) => line.split(",").map((s) => s.trim()))
-        .filter((pair) => pair.length === 2 && pair[0] && pair[1]);
-      return { participants, blockedPairs };
-    }
-
-    function showStatus(msg, type = "info") {
-      const box = document.getElementById("status-box");
-      box.className = "mb-5 sm:mb-6 p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-xs sm:text-sm shadow-[4px_4px_0px_#0f172a] break-words";
-      if (type === "success") box.classList.add("bg-[#2ec4b6]", "text-slate-900");
-      else if (type === "error") box.classList.add("bg-[#ffccd5]", "text-slate-900");
-      else box.classList.add("bg-[#ffe66d]", "text-slate-900");
-      box.textContent = msg;
-    }
-
-    function localDraw(participants, blockedPairs) {
-      const names = participants.map((p) => p.name);
-      const blocked = new Set(
-        blockedPairs.flatMap(([a, b]) => [
-          `${a.toLowerCase()}|${b.toLowerCase()}`,
-          `${b.toLowerCase()}|${a.toLowerCase()}`
-        ])
-      );
-      for (let attempt = 0; attempt < 500; attempt++) {
-        const rec = names.slice().sort(() => Math.random() - 0.5);
-        const valid = names.every(
-          (g, idx) => g !== rec[idx] && !blocked.has(`${g.toLowerCase()}|${rec[idx].toLowerCase()}`)
-        );
-        if (valid) {
-          return names.map((g, idx) => {
-            const r = rec[idx];
-            const meta = participantMeta[r] || {};
-            return {
-              giver: g,
-              receiver: r,
-              city: meta.city || "Online",
-              wishlist: meta.wishlist || "Surprise me!",
-              giftIdea: IDEAS[meta.vibe] || "Winter mug"
-            };
-          });
-        }
-      }
-      return null;
-    }
-
-    async function callApi(payload) {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
-    }
-
-    function normalizeAssignments(data) {
-      const list = Array.isArray(data)
-        ? data
-        : (data?.assignments || data?.matches || data?.results || []);
-      if (!Array.isArray(list) || !list.length) return null;
-      return list.map((item) => {
-        const receiver = item.receiver || item.to || item.recipient;
-        const meta = participantMeta[receiver] || {};
-        return {
-          giver: item.giver || item.from,
-          receiver,
-          city: item.city || meta.city || "Online",
-          wishlist: item.wishlist || meta.wishlist || "Surprise me!",
-          giftIdea: item.giftIdea || item.gift_idea || IDEAS[meta.vibe] || "Winter mug"
-        };
-      });
-    }
-
-    async function runDraw() {
-      const { participants, blockedPairs } = getFormData();
-      if (participants.length < 3) {
-        showStatus("Add at least 3 friends to start the draw!", "error");
-        return;
-      }
-      const budget = Number(document.getElementById("budget").value) || 500;
-      showStatus("Drawing matches on AWS Lambda...", "info");
-      try {
-        const data = await callApi({ action: "draw", budget, blockedPairs, participants });
-        const normalized = normalizeAssignments(data);
-        if (normalized) {
-          currentResults = normalized;
-          renderResults("Draw complete via AWS Lambda! All exclusions were respected.");
-          return;
-        }
-      } catch (_) {}
-      const local = localDraw(participants, blockedPairs);
-      if (!local) {
-        showStatus("Too many exclusions — no valid match possible.", "error");
-        return;
-      }
-      currentResults = local;
-      renderResults("Draw complete (local fallback, AWS Lambda unreachable).");
-    }
-
-    function renderResults(note) {
-      showStatus(note, "success");
-      const section = document.getElementById("results-section");
-      const grid = document.getElementById("cards-grid");
-      const select = document.getElementById("dropout-select");
-      section.classList.remove("hidden");
-      grid.innerHTML = "";
-      select.innerHTML = "";
-      const budget = document.getElementById("budget").value || "500";
-
-      currentResults.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item.giver;
-        opt.textContent = `${item.giver} cancels`;
-        select.appendChild(opt);
-
-        const card = document.createElement("div");
-        card.className = "envelope-card p-4 cursor-pointer min-w-0";
-
-        const top = document.createElement("div");
-        top.className = "flex items-center justify-between gap-2";
-
-        const title = document.createElement("span");
-        title.className = "font-display text-base sm:text-lg font-bold text-slate-900 truncate";
-        title.textContent = `${item.giver}'s Envelope`;
-
-        const badge = document.createElement("span");
-        badge.className = "bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0";
-        badge.textContent = `₹${budget}`;
-        top.append(title, badge);
-
-        const hint = document.createElement("p");
-        hint.className = "mt-3 text-xs font-bold text-slate-500";
-        hint.textContent = "Tap to peek 👀";
-
-        const reveal = document.createElement("div");
-        reveal.className = "hidden mt-3 space-y-1 text-xs sm:text-sm font-medium break-words";
-        [
-          `🎯 You gift: ${item.receiver} (${item.city})`,
-          `📝 Wishlist: ${item.wishlist}`,
-          `💡 Idea: ${item.giftIdea}`
-        ].forEach((t) => {
-          const p = document.createElement("p");
-          p.textContent
+  function generate(form, budget) {
+    var names = form.people.map(function (p) { return p.name; });
+    return callApi({ action: "draw", budget: budge
