@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Santa, Sorted</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --sky: #e0f2fe;
+      --berry: #ff4d6d;
+      --mint: #2ec4b6;
+      --butter: #ffe66d;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--sky);
+      background-image: radial-gradient(#bae6fd 2px, transparent 2px);
+      background-size: 26px 26px;
+      color: var(--ink);
+    }
+    .font-display { font-family: 'Fredoka', sans-serif; }
+    .jelly-card {
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 6px 6px 0px #1e293b;
+    }
+    .jelly-btn {
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .jelly-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+    .jelly-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+    .jelly-input {
+      background: #f8fafc;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      outline: none;
+    }
+    .jelly-input:focus {
+      background: #ffffff;
+      box-shadow: 3px 3px 0px #7dd3fc;
+    }
+    .envelope-card {
+      background: #f0f9ff;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 4px 4px 0px #1e293b;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .envelope-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0px #1e293b;
+    }
+  </style>
+</head>
+<body class="min-h-screen px-4 py-8 md:py-10">
+  <div class="max-w-3xl mx-auto">
+    <header class="text-center mb-8">
+      <div class="inline-flex items-center gap-2 bg-[#ffe66d] border-2 border-slate-900 rounded-full px-4 py-1 text-xs font-extrabold tracking-wide shadow-[3px_3px_0px_#0f172a] mb-3">
+        ❄️ WINTER HACKS EDITION
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
+        Secret Santa, Sorted
+      </h1>
+      <p class="text-slate-700 font-medium text-sm md:text-base mt-2 max-w-md mx-auto">
+        The digital chit box that blocks awkward pairs, keeps matches secret, and fixes last-minute dropouts.
+      </p>
+    </header>
+
+    <main class="jelly-card p-5 md:p-7 mb-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <label for="budget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Gift Budget (₹)</label>
+          <input id="budget" type="number" value="500" class="jelly-input px-3.5 py-2 w-32 text-sm font-bold" />
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="loadSample()" class="jelly-btn bg-[#e0f2fe] text-slate-900 font-bold text-xs md:text-sm px-4 py-2.5">
+            Load Sample Friends
+          </button>
+          <button onclick="runDraw()" class="jelly-btn bg-[#ff4d6d] text-white font-bold text-xs md:text-sm px-5 py-2.5">
+            🎁 Run Secret Santa Draw
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-extrabold text-slate-900">1. Who's playing?</h2>
+          <button onclick="addParticipantRow()" class="text-xs font-bold text-[#0284c7] hover:underline">+ Add friend</button>
+        </div>
+        <div id="participants-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="pt-4 border-t-2 border-dashed border-slate-300">
+        <label for="blocked-pairs" class="block text-sm font-extrabold text-slate-900 mb-1">2. Off-limits pairs (optional)</label>
+        <p class="text-xs text-slate-500 font-medium mb-2">Write one pair per line like <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">Riya, Arjun</code> so they never draw each other.</p>
+        <textarea id="blocked-pairs" rows="2" placeholder="Riya, Arjun" class="jelly-input w-full px-3.5 py-2 text-sm font-medium"></textarea>
+      </div>
+    </main>
+
+    <div id="status-box" class="hidden mb-6 p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-sm shadow-[4px_4px_0px_#0f172a]"></div>
+
+    <section id="results-section" class="hidden jelly-card p-5 md:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Folded Envelopes</h2>
+          <p class="text-xs text-slate-600 font-medium">Tap your own envelope to peek privately.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-[#fff1f2] border-2 border-slate-900 rounded-2xl p-1.5">
+          <select id="dropout-select" class="bg-transparent text-xs font-bold px-2 py-1 outline-none"></select>
+          <button onclick="handleDropout()" class="jelly-btn bg-[#ff4d6d] text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+            Dropped out?
+          </button>
+        </div>
+      </div>
+      <div id="cards-grid" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+  </div>
+
+  <script>
+    const LAMBDA_URL = ""; // Paste AWS Lambda URL here later
+    let currentResults = [];
+    let participantMeta = {};
+
+    function addParticipantRow(name = "", city = "", vibe = "cozy", wishlist = "") {
+      const div = document.createElement("div");
+      div.className = "grid grid-cols-2 md:grid-cols-4 gap-2 participant-row";
+      div.innerHTML = `
+        <input placeholder="Name" value="${name}" class="p-name jelly-input px-3 py-2 text-sm font-semibold" />
+        <input placeholder="City" value="${city}" class="p-city jelly-input px-3 py-2 text-sm font-medium" />
+        <select class="p-vibe jelly-input px-3 py-2 text-sm font-semibold">
+          <option value="cozy" ${vibe==="cozy"?"selected":""}>Cozy vibe</option>
+          <option value="tech" ${vibe==="tech"?"selected":""}>Tech vibe</option>
+          <option value="foodie" ${vibe==="foodie"?"selected":""}>Foodie vibe</option>
+          <option value="creative" ${vibe==="creative"?"selected":""}>Creative vibe</option>
+        </select>
+        <input placeholder="Wishlist hint" value="${wishlist}" class="p-wish jelly-input px-3 py-2 text-sm font-medium" />
+      `;
+      document.getElementById("participants-list").appendChild(div);
+    }
+
+    function loadSample() {
+      document.getElementById("participants-list").innerHTML = "";
+      addParticipantRow("Riya", "Chennai", "cozy", "Scented candle");
+      addParticipantRow("Arjun", "Bengaluru", "tech", "Cable organizer");
+      addParticipantRow("Neha", "Delhi", "foodie", "Hot chocolate box");
+      addParticipantRow("Kabir", "Mumbai", "creative", "Sketchbook");
+      addParticipantRow("Meera", "Kochi", "cozy", "Ceramic mug");
+      document.getElementById("blocked-pairs").value = "Riya, Arjun";
+      showStatus("Sample friends loaded with 1 rule: Riya and Arjun cannot match.", "info");
+    }
+
+    function getFormData() {
+      const rows = document.querySelectorAll(".participant-row");
+      const participants = [];
+      participantMeta = {};
+      rows.forEach(r => {
+        const name = r.querySelector(".p-name").value.trim();
+        if (name) {
+          const item = {
+            name,
+            city: r.querySelector(".p-city").value.trim() || "Online",
+            vibe: r.querySelector(".p-vibe").value,
+            wishlist: r.querySelector(".p-wish").value.trim() || "Surprise me!"
+          };
+          participants.push(item);
+          participantMeta[name] = item;
+        }
+      });
+      const blockedPairs = document.getElementById("blocked-pairs").value
+        .split("\n")
+        .map(line => line.split(",").map(s => s.trim()))
+        .filter(pair => pair.length === 2 && pair[0] && pair[1]);
+      return { participants, blockedPairs };
+    }
+
+    function showStatus(msg, type = "info") {
+      const box = document.getElementById("status-box");
+      box.className = "mb-6 p-3.5 rounded-2xl border-2 border-slate-900 font-bold text-sm shadow-[4px_4px_0px_#0f172a]";
+      if (type === "success") box.classList.add("bg-[#2ec4b6]", "text-slate-900");
+      else if (type === "error") box.classList.add("bg-[#ffccd5]", "text-slate-900");
+      else box.classList.add("bg-[#ffe66d]", "text-slate-900");
+      box.textContent = msg;
+    }
+
+    function localDraw(participants, blockedPairs) {
+      const names = participants.map(p => p.name);
+      const blocked = new Set(blockedPairs.flatMap(([a, b]) => [`${a.toLowerCase()}|${b.toLowerCase()}`, `${b.toLowerCase()}|${a.toLowerCase()}`]));
+      const ideas = { cozy: "Fleece throw blanket", tech: "Braided fast cable", foodie: "Artisanal cocoa mix", creative: "Dot-grid journal" };
+      for (let i = 0; i < 500; i++) {
+        const rec = [...names].sort(() => Math.random() - 0.5);
+        if (names.every((g, idx) => g !== rec[idx] && !blocked.has(`${g.toLowerCase()}|${rec[idx].toLowerCase()}`))) {
+          return names.map((g, idx) => ({
+            giver: g,
+            receiver: rec[idx],
+            city: participantMeta[rec[idx]].city,
+            wishlist: participantMeta[rec[idx]].wishlist,
+            giftIdea: ideas[participantMeta[rec[idx]].vibe] || "Winter mug"
+          }));
+        }
+      }
+      return null;
+    }
+
+    async function runDraw() {
+      const { participants, blockedPairs } = getFormData();
+      if (participants.length < 3) return showStatus("Add at least 3 friends to start the draw!", "error");
+      const local = localDraw(participants, blockedPairs);
+      if (!local) return showStatus("Too many blocked pairs — no valid match possible.", "error");
+      currentResults = local;
+      renderResults("Draw complete! All blocked pairs were respected.");
+    }
+
+    function renderResults(note) {
+      showStatus(note, "success");
+      const grid = document.getElementById("cards-grid");
+      const select = document.getElementById("dropout-select");
+      grid.innerHTML = "";
+      select.innerHTML = "";
+      const budget = document.getElementById("budget").value;
+
+      currentResults.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.giver;
+        opt.textContent = `${item.giver} cancels`;
+        select.appendChild(opt);
+
+        const card = document.createElement("div");
+        card.className = "envelope-card p-4 cursor-pointer";
+        card.onclick = () => {
+          card.querySelector(".secret-body").classList.toggle("hidden");
+          card.querySelector(".tap-hint").classList.toggle("hidden");
+        };
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-display text-lg font-bold text-slate-900">${item.giver}'s Envelope</span>
+            <span class="bg-[#ffe66d] border-2 border-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full">₹${budget}</span>
+          </div>
+          <div class="tap-hint mt-2 inline-block bg-white border-2 border-dashed border-slate-400 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600">
+            Tap to peek privately 👀
+          </div>
+          <div class="secret-body hidden mt-3 pt-3 border-t-2 border-dashed border-slate-300 text-xs space-y-1.5">
+            <div><span class="font-bold text-slate-500">You are buying for:</span> <span class="text-sm font-extrabold text-[#ff4d6d]">${item.receiver}</span> (${item.city})</div>
+            <div><span class="font-bold text-slate-500">Wishlist:</span> ${item.wishlist}</div>
+            <div class="bg-[#ffe66d] border-2 border-slate-900 rounded-xl px-2.5 py-1.5 font-bold mt-2">
+              💡 Gift idea: ${item.giftIdea}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById("results-section").classList.remove("hidden");
+    }
+
+    function handleDropout() {
+      const dropped = document.getElementById("dropout-select").value;
+      if (currentResults.length <= 3) return showStatus("Need at least 3 people left to keep the loop valid.", "error");
+      const currentMap = Object.fromEntries(currentResults.map(r => [r.giver, r.receiver]));
+      const giverToDropped = currentResults.find(r => r.receiver === dropped)?.giver;
+      const receiverOfDropped = currentMap[dropped];
+      currentResults = currentResults
+        .filter(r => r.giver !== dropped)
+        .map(r => r.giver === giverToDropped
+          ? {
+              ...r,
+              receiver: receiverOfDropped,
+              city: participantMeta[receiverOfDropped]?.city || "Online",
+              wishlist: participantMeta[receiverOfDropped]?.wishlist || "Surprise me!"
+            }
+          : r
+        );
+      renderResults(`Fixed silently! ${dropped} removed — only ${giverToDropped}'s match changed.`);
+    }
+
+    loadSample();
+  </script>
+</body>
+</html>
